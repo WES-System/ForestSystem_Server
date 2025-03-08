@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label required">区域码</label>
+            <div class="layui-input-block">
+                <input type="text" id="StorageCode" name="StorageCode" lay-verify="required" lay-reqtext="区域码不能为空" placeholder="请输入区域码" value="" class="layui-input" autocomplete="off">
+                <tip>区域码需要保持唯一。</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">区域名称</label>
+            <div class="layui-input-block">
+                <input type="text" id="StorageName" name="StorageName" placeholder="请输入区域名称" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">是否使用</label>
+            <div class="layui-input-block">
+                <input type="checkbox" name="enable" lay-skin="switch" lay-text="ON|OFF">
+            </div>
+        </div>
+
+
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+layui.use(['form'], function () {
+            var form = layui.form,
+                layer = layui.layer,
+                $ = layui.$;
+
+            //监听提交
+            form.on('submit(saveBtn)', function (data) {
+                var aa = {};
+                aa.StorageCode = $("#StorageCode").val();
+                aa.StorageName = $("#StorageName").val();
+                aa.ScenarioCode = "YLSX";
+                aa.Enable = $("input[name=enable]").prop("checked");//查看checked属性,选中true,不选中false;
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/Warehouse/AddArea",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 2, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                            window.location = '/Home/Error';
+                        });
+                    }
+                });
+                return false;
+            });
+
+        });</script>
+</body>
+</html>

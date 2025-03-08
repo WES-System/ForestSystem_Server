@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label required">货架码</label>
+            <div class="layui-input-block">
+                <input type="text" id="carriercode" lay-verify="required" lay-reqtext="货架码不能为空" placeholder="请输入货架码" class="layui-input" autocomplete="off">
+                <tip>货架码需要保持唯一。</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">所属区域</label>
+            <div class="layui-input-block">
+                <select id="storagecode" lay-verify="required" lay-search="" lay-filter="aihao">
+                    <option value="">直接选择或搜索选择</option>
+                </select>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">绑定点位</label>
+            <div class="layui-input-block">
+                <input type="text" id="locationcode" name="locationcode" placeholder="请输入" class="layui-input" autocomplete="off">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">是否空货架</label>
+            <div class="layui-input-block">
+                <input type="checkbox" id="empty" name="empty" lay-skin="switch" lay-text="True|False">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">货架类型</label>
+            <div class="layui-input-block">
+                <input type="text" id="carrierType" placeholder="" value="Q1" disabled="disabled" class="layui-input">
+                <tip>P4代表四层货架-1代表非储位货架。</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">货架状态</label>
+            <div class="layui-input-block">
+                <input type="number" id="carrierstate" placeholder="请先确认货架实体状态" value="1" disabled="disabled" class="layui-input">
+                <tip>状态需谨慎，请先确认货架实体状态。1-空闲 2任务 3-禁用 4-锁定</tip>
+            </div>
+        </div>
+
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+            </div>
+        </div>
+    </div>
+    <script>initCoordinateView();
+        function initCoordinateView() {
+            $.ajax({
+                type: "post",
+                url: "/Warehouse/InitView",
+                async: false,
+                data: { ScenarioCode: "YLSX" },
+                dataType: "text",
+                success: function (res) {
+                    res = JSON.parse(res);
+
+                    if (res.code == 200) {
+                        for (var a = 0; a < res.storages.length; a++) {
+                            $("#storagecode").append('<option value="' + res.storages[a] + '">' + res.storages[a] + '</option>');
+                        }
+                    }
+                    else {
+                        layer.msg(res.msg);
+                    }
+                },
+                error: function (e) {
+                    layer.msg(e.msg);
+                }
+            });
+        }</script>
+
+    <script>layui.use(['form'], function () {
+            var form = layui.form,
+                layer = layui.layer,
+                $ = layui.$;
+
+            //监听提交
+            form.on('submit(saveBtn)', function (data) {
+                var aa = {};
+                aa.CarrierCode = $("#carriercode").val();
+                aa.ScenarioCode = "YLSX";
+                aa.StorageCode = $("#storagecode").val();
+                aa.MapPointCode = $("#locationcode").val();
+                aa.LocationCode = $("#locationcode").val();
+                aa.CarrierType = $("#carrierType").val();
+                aa.CarrierState = $("#carrierstate").val();
+                aa.Empty = $("input[name=empty]").prop("checked");//查看checked属性,选中true,不选中false;
+                console.log("货架增加界面上传：" + JSON.stringify(aa));
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/Warehouse/AddCarrier",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 5, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                    }
+                });
+                return false;
+            });
+        });</script>
+</body>
+</html>

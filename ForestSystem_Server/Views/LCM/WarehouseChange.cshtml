@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label required">库别</label>
+            <div class="layui-input-block">
+                <input type="text" id="WarehouseCode" lay-verify="required" lay-reqtext="库别不能为空" placeholder="请输入库别" value="@ViewData["WarehouseCode"]" class="layui-input" autocomplete="off">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">库别名称</label>
+            <div class="layui-input-block">
+                <input type="text" id="WarehouseName" placeholder="请输入库别名称" value="@ViewData["WarehouseName"]" class="layui-input">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">厂别</label>
+            <div class="layui-input-block">
+                <input type="text" id="Plant" lay-verify="required"  placeholder="请输入厂别" value="@ViewData["Plant"]" class="layui-input">
+            </div>
+        </div>
+
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+            </div>
+        </div>
+    </div>
+    <script>
+
+    </script>
+    <script>layui.use(['form'], function () {
+            var form = layui.form,
+                layer = layui.layer,
+                $ = layui.$;
+
+            //监听提交
+            form.on('submit(saveBtn)', function (data) {
+                var aa = {};
+                aa.WarehouseCode = $("#WarehouseCode").val();
+                aa.Plant = $("#Plant").val();
+                aa.ScenarioCode = "LCM";
+                aa.WarehouseName = $("#WarehouseName").val();
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/Warehouse/ChangeWarehouse",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 5, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                    }
+                });
+                return false;
+            });
+        });</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+    <div class="layuimini-container">
+        <div class="layuimini-main">
+            <fieldset class="layui-elem-field layui-field-title" style="margin-top: 10px;">
+                <legend>LCM基础配置信息</legend>
+            </fieldset>
+            <form class="layui-form layui-form-pane" action="" lay-filter="example">
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">车间</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="WorkShop" autocomplete="off" lay-verify="required" placeholder="输入车间 必要" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">AGV调度阈值</label>
+                    <div class="layui-input-block">
+                        <input type="number" id="Threshold" lay-verify="required" lay-reqtext="不能为空" placeholder="请输入" value="" class="layui-input">
+                        <tip>当前场景所有的AGV的数量  必要</tip>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">RCS服务器</label>
+                    <div class="layui-input-block">
+                        <input type="text" id="RCSServer" lay-verify="required" autocomplete="off" placeholder="输入服务器IP地址" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">货架方向</label>
+                    <div class="layui-input-block">
+                        <select id="Direction" lay-verify="required" lay-filter="aihao">
+                            <option value="">选择库区货架存放的方向</option>
+                            <option value="0">0°</option>
+                            <option value="180">180°</option>
+                            <option value="90">90°</option>
+                            <option value="-90">-90°</option>
+                        </select>
+                        <tip>货架一面为0°</tip>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">出库合并任务</label>
+                    <div class="layui-input-block">
+                        <input type="checkbox" id="MergeTasks" name="MergeTasks" lay-filter="MergeTasks" lay-skin="switch" lay-text="ON|OFF">
+                        <tip>- - - 两个任务涉及同一个货架时，货架是否需要不回库</tip>
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">任务算法选择</label>
+                    <div class="layui-input-block">
+                        <input type="radio" name="TaskAlgo" value="最优" title="最优">
+                        <input type="radio" name="TaskAlgo" value="最快" title="最快">
+                        <input type="radio" name="TaskAlgo" value="普通" title="普通">
+                    </div>
+                </div>
+                <div class="layui-form-item layui-form-text">
+                    <label class="layui-form-label">备注</label>
+                    <div class="layui-input-block">
+                        <textarea placeholder="请输入内容" class="layui-textarea" name="desc"></textarea>
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-btn-group" style="float:left">
+                        <button type="button" class="layui-btn layui-btn-disabled" lay-submit="" lay-filter="demo3" id="demo3">修改</button>
+                    </div>
+
+                    <div class="layui-input-block" style="float:right">
+                        <button type="button" class="layui-btn" id="demo1" onclick="">启用编辑</button>
+                    </div>
+                </div>
+                <div style="color: #666;margin-top: 30px;margin-bottom: 40px;padding-left: 30px;">
+                    <h3>说明</h3><br>
+                    <h4>RCS服务器</h4>
+                    <p>53服务器地址：http://10.60.209.53:8182/rcms/services/rest/hikRpcService</p>
+                    <p>64服务器地址：http://10.60.209.64:80/cms/services/rest/hikRpcService</p>
+                    <br><h4>设置区域</h4>
+                    <p>常见问题说明。</p>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <script>
+        initView();
+        function initView() {
+            var senddata = {};
+            senddata.ScenarioCode = "LCM"/*$("#ScenarioCode").val()*/;
+            $.ajax({
+                type: "post",
+                url: "/Warehouse/SelectBasicConfig",
+                async: false,
+                data: { data: JSON.stringify(senddata) },
+                dataType: "text",
+                success: function (res) {
+                    console.log(res);
+                    res = JSON.parse(res);
+                    if (res.code == 0) {
+                        console.log(res.data);
+                        $("#ScenarioCode").val(res.data.ScenarioCode);
+                        $("#WorkShop").val(res.data.WorkShop);
+                        $("#Direction").val(res.data.StoreDir);
+                        $("#Threshold").val(res.data.Threshold);
+                        $("#RCSServer").val(res.data.RCSServer);
+                        $('#MergeTasks').prop('checked', res.data.MergeTasks);
+                        $("input[name='TaskAlgo'][value =" + res.data.TaskAlgo + "]").prop("checked", true);
+                    }
+                    else {
+                        layer.msg(res.msg);
+                    }
+                },
+                error: function (e) {
+                    layer.msg(e.msg);
+                }
+            });
+        }
+
+
+    </script>
+    <script>
+        layui.use(['form', 'layedit', 'laydate'], function () {
+            var form = layui.form
+                , layer = layui.layer
+                , layedit = layui.layedit
+                , laydate = layui.laydate;
+
+            //日期
+            laydate.render({
+                elem: '#date'
+            });
+            laydate.render({
+                elem: '#date1'
+            });
+
+            //监听指定开关
+            form.on('switch(MergeTasks)', function (data) {
+                layer.msg('出库任务合并：' + (this.checked ? 'ON' : 'OFF'), {
+                    offset: '6px'
+                });
+                //layer.tips('温馨提示：请注意开关状态的文字可以随意定义，而不仅仅是ON|OFF', data.othis)
+            });
+
+            //修改按钮监听提交
+            form.on('submit(demo3)', function (data) {
+                var aa = {};
+                aa.ScenarioCode = "LCM";
+                aa.WorkShop = $("#WorkShop").val();
+                aa.Threshold = $("#Threshold").val();
+                aa.RCSServer = $("#RCSServer").val();
+                aa.StoreDir = $("#Direction").val();
+                aa.MergeTasks = $("input[name=MergeTasks]").prop("checked");//查看checked属性,选中true,不选中false;
+                aa.TaskAlgo = $("input[type='radio']:checked").val();
+
+
+                console.log("修改基础配置上传JSON： " + JSON.stringify(aa));
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/Warehouse/ChangeBasicConfig",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 2, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                            window.location = '/Home/Error';
+                        });
+                    }
+                });
+                $('#demo2').attr("class", "layui-btn layui-btn-disabled").trigger('change');
+                $('#demo3').attr("class", "layui-btn layui-btn-disabled").trigger('change');
+                $('#demo4').attr("class", "layui-btn layui-btn-disabled").trigger('change');
+                return false;
+            });
+            //解除禁用编辑
+            $("#demo1").click(function () {
+                $('#demo3').attr("class", "layui-btn").trigger('change');
+            });
+
+            ////表单初始赋值
+            //form.val('example', {
+            //    "ScenarioCode": "LCM"
+            //    , "Plants": "123456"
+            //    , "Warehouse": "123456"
+            //    , "Threshold": 1
+            //    , "MergeTasks": true
+            //    , "TaskAlgo":"最优"
+            //    , "desc": "yui"
+            //})
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+﻿
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<div class="layuimini-main" style="width: auto;">
+    <div style="float: left;  height: auto; margin-left: 6px; background-color: white; padding: 0px 0px 0px 0px">
+        <fieldset class="table-search-fieldset">
+            <legend>AGV任务搜索↓</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">任务单号</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="TaskCode" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">任务状态</label>
+                            <div class="layui-input-inline">
+                                <input type="number" name="ExecuteState" placeholder="1-已完成,2-执行中,3-排队中" autocomplete="off" class="layui-input" placeholder="">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <button type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+        <div class="layuimini-main">
+            <table class="layui-hide" id="AGVOrderTableId" lay-filter="currentTableFilter"></table>
+            <script type="text/html" id="AGVOrderTableBar">
+                <a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">详情</a>
+                @*<a class="layui-btn layui-btn-xs layui-btn-danger data-count-delete" lay-event="delete">取消</a>*@
+            </script>
+        </div>
+    </div>
+
+</div>
+<script>layui.use(['form', 'table'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            table = layui.table;
+        table.render({
+            elem: '#AGVOrderTableId',
+            url: '/Orders/SelectAGVorders?ScenarioCode=' + "YLSX",
+            toolbar: '#toolbarDemo',
+            limits: [10, 20, 50, 100],
+            limit: 10,
+            page: true,
+            defaultToolbar: ['filter', 'exports', 'print', {
+                title: '提示',
+                layEvent: 'LAYTABLE_TIPS',
+                icon: 'layui-icon-tips'
+            }],
+            cols: [[
+                { field: 'TaskCode', width: 170, title: '任务单号', align: "center" },
+                { field: 'TemplateCode', width: 120, title: '调用模板', align: "center" },
+                { field: 'CtnrCode', width: 120, title: '货架', align: "center" },
+                { field: 'PositionCodePath', width: 190, title: '路径点', align: "center" },
+                { field: 'ExecuteSteps', width: 140, title: '执行步骤', align: "center" },
+                { field: 'StartTime', width: 160, title: '开始时间', align: "center", sort: true },
+                { field: 'ExecuteState', width: 100, title: '任务状态', align: "center" },
+                { field: 'Priority', width: 100, title: '优先级', align: "center", sort: true },
+                { title: '详情', minWidth: 80, toolbar: '#AGVOrderTableBar', align: "center" }
+            ]],
+
+        });
+
+        // 监听搜索操作
+        form.on('submit(data-search-btn)', function (data) {
+            //执行搜索重载
+            table.reload('AGVOrderTableId', {
+                page: {
+                    curr: 1
+                }
+                , where: {
+                    "TaskCode": data.field.TaskCode,
+                    "JobOrderCode": "",
+                    "ExecuteState": data.field.ExecuteState,
+                }
+            }, 'data');
+
+            return false;
+        });
+
+        // 详情信息
+        table.on('tool(currentTableFilter)', function (obj) {
+            var data = obj.data;
+            if (obj.event === 'edit') {
+
+                var index = layer.open({
+                    title: 'AGV任务信息',
+                    type: 2,
+                    shade: 0.2,
+                    maxmin: true,
+                    shadeClose: true,
+                    area: ['60%', '100%'],
+                    content: '/YLSX/AGVOrderInfoView?Code=' + data.TaskCode,
+                });
+                $(window).on("resize", function () {
+                    layer.full(index);
+                });
+                return false;
+            }
+            else if (obj.event === 'delete') {
+                layer.confirm('真的删除吗', {
+                    title: '确认操作',
+                    icon: 0,
+                    btn: ['确认'],
+                },
+                    function (index) {
+                        deletea(data);
+                        obj.del();
+                        layer.close(index);
+                    });
+            }
+        });
+        function deletea(data) {
+            console.log("取消任务的信息：" + JSON.stringify(data));
+            $.ajax({
+                type: "post",
+                async: true,
+                url: "/AGV/StopOrder",
+                data: { 'data': JSON.stringify(data) },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 1000 });
+                        //setTimeout(function () {
+                        //    parent.location.reload();
+                        //}, 1000);
+                    }
+                    else if (result.code == 500) {
+                        layer.msg(result.msg, { icon: 2, time: 1000 });
+                    }
+                    else if (result.code == 501) {
+                        layer.msg(result.msg, { icon: 2, time: 1000 });
+                    }
+                    else if (result.code == 102) {
+                        layer.msg(result.msg, { icon: 7, time: 1000 });
+                    }
+                    else {
+                        layer.msg(result.msg, { icon: 2, time: 1000 }, function () {
+                            window.location = '/Home/Error';
+                        });
+                    }
+
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新", { icon: 5, time: 3000 });
+                }
+            });
+        }
+    });</script>
+
+
+
+
+

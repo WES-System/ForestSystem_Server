@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label">ID</label>
+            <div class="layui-input-block">
+                <input type="text" id="ID" class="layui-input" value="@ViewData["ID"]" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">工作台编码</label>
+            <div class="layui-input-block">
+                <input type="text" id="WorkStationCode" lay-verify="required" lay-reqtext="工作台码不能为空" placeholder="请输入工作台码" value="" class="layui-input" autocomplete="off">
+                <tip>工作台码需要保持唯一性。WMS工作台的PC名称保持一致（电脑设置-系统-关于-设备名称）或者SFCS线尾名称。</tip>
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">工作台名称</label>
+            <div class="layui-input-block">
+                <input type="text" id="WorkStationName" placeholder="请输入工作台名称" class="layui-input" autocomplete="off">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">工作台IP</label>
+            <div class="layui-input-block">
+                <input type="text" id="WorkStationIP" placeholder="请输入工作台名称" class="layui-input" autocomplete="off">
+            </div>
+        </div>
+        <fieldset class="table-search-fieldset">
+            <div class="layui-form-item">
+                <label class="layui-form-label required">工作台类型</label>
+                <div class="layui-input-block">
+                    <select id="WorkStationType" lay-verify="required" lay-filter="aihao">
+                        <option value=""></option>
+                        <option value="线尾">线尾</option>
+                        <option value="出库">出库</option>
+                        <option value="线头">线头</option>
+                    </select>
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label id="MainPointCodeText" class="layui-form-label required">主点</label>
+                <div class="layui-input-block">
+                    <input type="text" id="MainPointCode" lay-verify="required" placeholder="填写时 请确认点位是否存在" class="layui-input" autocomplete="off">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label id="AwaitPointCodeText" class="layui-form-label">等待点</label>
+                <div class="layui-input-block">
+                    <input type="text" id="AwaitPointCode" placeholder="填写时 请确认点位是否存在" class="layui-input" autocomplete="off">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label id="RevolvePointCodeText" class="layui-form-label">旋转点</label>
+                <div class="layui-input-block">
+                    <input type="text" id="RevolvePointCode" placeholder="填写时 请确认点位是否存在" class="layui-input" autocomplete="off">
+                    <tip>旋转点位设置，需要确认此点位是否在RCS系统上已设置旋转点，若未设置 到此点位也将无法旋转</tip>
+                </div>
+            </div>
+        </fieldset>
+        <div class="layui-form-item">
+            <label class="layui-form-label">是否自动补充</label>
+            <div class="layui-input-block">
+                <input type="checkbox" id="IsAutoSup" name="IsAutoSup" lay-skin="switch" lay-text="ON|OFF">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">厂别</label>
+            <div class="layui-input-block">
+                <select id="Plant" lay-filter="aihao">
+                    <option value=""></option>
+                    <option value="F716">F716</option>
+                    <option value="F715">F715</option>
+                </select>
+            </div>
+            <tip>当工作台为线尾类型时，需要选择厂别</tip>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label required">方向</label>
+            <div class="layui-input-block">
+                <select id="Direction" lay-verify="required" lay-filter="aihao">
+                    <option value=""></option>
+                    <option value="0">0°</option>
+                    <option value="180">180°</option>
+                    <option value="90">90°</option>
+                    <option value="-90">-90°</option>
+                </select>
+                <tip>以货架手动运行，面对一面为0°</tip>
+            </div>
+        </div>
+
+        <div class="layui-form-item">
+            <label class="layui-form-label">最大排队数(处理数)</label>
+            <div class="layui-input-block">
+                <input type="number" id="MaxQueue" class="layui-input" value="0">
+            </div>
+        </div>
+
+        <div class="layui-form-item">
+            <div class="layui-input-block">
+                <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        initInformation();
+        function initInformation() {
+            var senddata = {};
+            senddata.ID = $("#ID").val();
+            $.ajax({
+                type: "post",
+                url: "/Warehouse/SelectWorkStation",
+                async: false,
+                data: { data: JSON.stringify(senddata) },
+                dataType: "text",
+                success: function (res) {
+                    res = JSON.parse(res);
+                    if (res.code == 0) {
+                        console.log("加载的工作台信息" + res.data);
+                        $("#WorkStationCode").val(res.data.WorkStationCode);
+                        $("#WorkStationName").val(res.data.WorkStationName);
+                        $("#WorkStationIP").val(res.data.WorkStationIP);
+                        $("#WorkStationType").val(res.data.WorkStationType);
+                        $("#MainPointCode").val(res.data.MainPointCode);
+                        $("#AwaitPointCode").val(res.data.AwaitPointCode);
+                        $("#RevolvePointCode").val(res.data.RevolvePointCode);
+                        $('#IsAutoSup').prop('checked', res.data.IsAutoSup);
+                        $("#Direction").val(res.data.Direction);
+                        $("#MaxQueue").val(res.data.MaxQueue);
+                        $("#Plant").val(res.data.Plant);
+                    }
+                    else {
+                        layer.msg(res.msg);
+                    }
+                },
+                error: function (e) {
+                    layer.msg(e.msg);
+                }
+            });
+        }
+
+    </script>
+    <script>
+        layui.use(['form'], function () {
+            var form = layui.form,
+                layer = layui.layer,
+                $ = layui.$;
+
+            //监听提交
+            form.on('submit(saveBtn)', function (data) {
+                var aa = {};
+                aa.WorkStationCode = $("#WorkStationCode").val();
+                aa.ScenarioCode = "LCM";
+                aa.WorkStationName = $("#WorkStationName").val();
+                aa.WorkStationIP = $("#WorkStationIP").val();
+                aa.WorkStationType = $("#WorkStationType").val();
+                aa.MainPointCode = $("#MainPointCode").val();
+                aa.AwaitPointCode = $("#AwaitPointCode").val();
+                aa.RevolvePointCode = $("#RevolvePointCode").val();
+                aa.IsAutoSup = $("input[name=IsAutoSup]").prop("checked");//查看checked属性,选中true,不选中false;
+                aa.Direction = $("#Direction").val();
+                aa.MaxQueue = $("#MaxQueue").val();
+                aa.Plant = $("#Plant").val();
+                console.log("修改的工作台信息：" + JSON.stringify(aa));
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/Warehouse/ChangeWorkStation",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 2, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                            window.location = '/Home/Error';
+                        });
+                    }
+                });
+
+                return false;
+            });
+
+            form.on("select", function (data) {
+                var workstationType = $("#WorkStationType").val();
+                console.log("workstationType" + workstationType);
+                if (workstationType == "线尾") {
+                    $("#MainPointCodeText").html("主点");
+                    $("#AwaitPointCodeText").html("补充点一");
+                    $("#RevolvePointCodeText").html("补充点二");
+                }
+                else if (workstationType == "线头") { }
+                else {
+                    $("#MainPointCodeText").html("主点");
+                    $("#AwaitPointCodeText").html("等待点");
+                    $("#RevolvePointCodeText").html("旋转点");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

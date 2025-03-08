@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>layui</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <style>
+        body {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="layui-form layuimini-form">
+        <div class="layui-form-item">
+            <label class="layui-form-label">任务单号</label>
+            <div class="layui-input-block">
+                <input type="text" id="ITOrderCode" class="layui-input" value="@ViewData["ITOrderCode"]" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">任务产生系统</label>
+            <div class="layui-input-block">
+                <input type="text" id="SystemCall" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">任务类型</label>
+            <div class="layui-input-block">
+                <input type="text" id="JobType" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">工作台</label>
+            <div class="layui-input-block">
+                <input type="text" id="WorkStation" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">料号信息</label>
+            <div class="layui-input-block">
+                <input type="text" id="PN" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">厂别</label>
+            <div class="layui-input-block">
+                <input type="text" id="Plant" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">涉及货架信息</label>
+            <div class="layui-input-block">
+                <input type="text" id="CarriersCode" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">数量</label>
+            <div class="layui-input-block">
+                <input type="number" id="MachineCount" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item">
+            <label class="layui-form-label">是否完成</label>
+            <div class="layui-input-block">
+                <input type="text" id="IsDone" class="layui-input" disabled="disabled">
+            </div>
+        </div>
+        <div class="layui-form-item layui-form-text">
+            <label class="layui-form-label">备注信息</label>
+            <div class="layui-input-block">
+                <textarea name="Remark" id="Remark" class="layui-textarea" placeholder="任务备注信息"></textarea>
+            </div>
+        </div>
+        <div class="layui-btn-group" style="float: right">
+            <button type="button" class="layui-btn layui-btn-sm layui-btn-warm" id="ReMessage" onclick="ReMessages()">异常信息重抛</button>
+        </div>
+    </div>
+    <script>
+        initInformation();
+        function initInformation() {
+            var senddata = {};
+            senddata.ITOrderCode = $("#ITOrderCode").val();
+            senddata.ScenarioCode = "LCM";
+            $.ajax({
+                type: "post",
+                url: "/Orders/SelectITorder?data=" + JSON.stringify(senddata),
+                async: false,
+                data: { data: JSON.stringify(senddata) },
+                dataType: "text",
+                success: function (res) {
+                    res = JSON.parse(res);
+
+                    if (res.code == 0) {
+                        console.log("加载IT任务信息" + res.data);
+                        $("#SystemCall").val(res.data.SystemCall);
+                        $("#JobType").val(res.data.JobType);
+                        $("#WorkStation").val(res.data.WorkStation);
+                        $("#PN").val(res.data.PN);
+                        $("#Plant").val(res.data.Plant);
+                        $("#CarriersCode").val(res.data.CarriersCode);
+                        $("#MachineCount").val(res.data.MachineCount);
+                        $("#IsDone").val(res.data.IsDone);
+                        $("#Remark").val(res.data.Remark);
+                    }
+                    else {
+                        layer.msg(res.msg);
+                    }
+                },
+                error: function (e) {
+                    layer.msg(e.msg);
+                }
+            });
+        }
+
+        function ReMessages() {
+            var aa = {};
+            aa.JobOrderCode = $("#ITOrderCode").val();
+            aa.ScenarioCode = "LCM";
+            console.log("重抛数据JSON.(aa) =" + JSON.stringify(aa));
+            if ($("#Remark").val() == null) { }
+            else
+            {
+                $.ajax({
+                    type: "post",
+                    async: true,
+                    url: "/AGV/ManualofRessage",
+                    data: { 'data': JSON.stringify(aa) },
+                    dataType: "text",
+                    success: function (result) {
+                        result = JSON.parse(result);
+                        if (result.code == 200) {
+                            layer.msg(result.msg, { icon: 1, time: 500 });
+                            setTimeout(function () {
+                                parent.location.reload();
+                            }, 1000);
+                        }
+                        else if (result.code == 501) {
+                            layer.msg(result.msg, { icon: 2, time: 500 });
+                        }
+                        else if (result.code == 500) {
+                            layer.msg(result.msg, { icon: 2, time: 800 });
+                        }
+                        else if (result.code == 102) {
+                            layer.msg(result.msg, { icon: 7, time: 800 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                            window.location = '/Home/Error';
+                        });
+                    }
+                });
+            }
+
+
+        }
+
+    </script>
+</body>
+</html>

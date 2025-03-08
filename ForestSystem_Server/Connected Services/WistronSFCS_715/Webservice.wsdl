@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://localhost/SFC.IWMS.Webservice/WebService" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://localhost/SFC.IWMS.Webservice/WebService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Provider SFC.IWMS.Webservice WebMethod for iWMS invoke</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://localhost/SFC.IWMS.Webservice/WebService">
+      <s:element name="EmptyPodArrive">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmptyPodArriveInfo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EmptyPodArriveResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EmptyPodArriveResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PodRotateFinish">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PodRotateFinishInfo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PodRotateFinishResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PodRotateFinishResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="EmptyPodArriveSoapIn">
+    <wsdl:part name="parameters" element="tns:EmptyPodArrive" />
+  </wsdl:message>
+  <wsdl:message name="EmptyPodArriveSoapOut">
+    <wsdl:part name="parameters" element="tns:EmptyPodArriveResponse" />
+  </wsdl:message>
+  <wsdl:message name="PodRotateFinishSoapIn">
+    <wsdl:part name="parameters" element="tns:PodRotateFinish" />
+  </wsdl:message>
+  <wsdl:message name="PodRotateFinishSoapOut">
+    <wsdl:part name="parameters" element="tns:PodRotateFinishResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WebServiceSoap">
+    <wsdl:operation name="EmptyPodArrive">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Empty Pod Arrive Information For iWMS Invoke </wsdl:documentation>
+      <wsdl:input message="tns:EmptyPodArriveSoapIn" />
+      <wsdl:output message="tns:EmptyPodArriveSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PodRotateFinish">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Pod Rotate Finish Information For iWMS Invoke </wsdl:documentation>
+      <wsdl:input message="tns:PodRotateFinishSoapIn" />
+      <wsdl:output message="tns:PodRotateFinishSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WebServiceSoap" type="tns:WebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmptyPodArrive">
+      <soap:operation soapAction="http://localhost/SFC.IWMS.Webservice/WebService/EmptyPodArrive" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PodRotateFinish">
+      <soap:operation soapAction="http://localhost/SFC.IWMS.Webservice/WebService/PodRotateFinish" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceSoap12" type="tns:WebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="EmptyPodArrive">
+      <soap12:operation soapAction="http://localhost/SFC.IWMS.Webservice/WebService/EmptyPodArrive" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PodRotateFinish">
+      <soap12:operation soapAction="http://localhost/SFC.IWMS.Webservice/WebService/PodRotateFinish" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebService">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Provider SFC.IWMS.Webservice WebMethod for iWMS invoke</wsdl:documentation>
+    <wsdl:port name="WebServiceSoap" binding="tns:WebServiceSoap">
+      <soap:address location="http://10.60.23.173/SFC.IWMS.Webservice/Webservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceSoap12" binding="tns:WebServiceSoap12">
+      <soap12:address location="http://10.60.23.173/SFC.IWMS.Webservice/Webservice.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

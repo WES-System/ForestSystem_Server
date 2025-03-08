@@ -1,0 +1,267 @@
+﻿
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<div class="layuimini-container">
+
+    <div class="layuimini-main" style="width: auto;height:1200px">
+        <form class="layui-form layui-form-pane" action="" lay-filter="example">
+            <div style="float:left; width:350px; padding: 10px 10px 10px 10px">
+                <fieldset class="layui-elem-field layui-field-title">
+                    <legend>选择区域/线别↓</legend>
+                </fieldset>
+                <fieldset class="table-search-fieldset">
+                    <div class="layui-form-item" style="margin: 0px 10px 10px 10px">
+                        <label class="layui-form-label required">任务模板</label>
+                        <div class="layui-input-block">
+                            <input type="text" id="TaskName" lay-verify="required" class="layui-input" autocomplete="off" disabled="disabled" value="原料下架">
+                        </div>
+                    </div>
+                    <div style="margin: 0px 10px 10px 10px">
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">区域/线别</label>
+                            <div class="layui-input-block">
+                                <select id="StorageCode">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div style="float:left; width:302px; padding: 10px 10px 10px 10px">
+                <fieldset class="table-search-fieldset">
+                    <legend>选中的区域中-点位信息</legend>
+                    <div id="LinePointInfo" class="layui-form-item">
+
+                    </div>
+                </fieldset>
+            </div>
+
+            <div style="float:left; width:350px; padding: 10px 10px 10px 10px">
+                <fieldset class="layui-elem-field layui-field-title">
+                    <legend>上下架操作↓</legend>
+                </fieldset>
+                <fieldset class="table-search-fieldset">
+                    <div style="margin: 0px 10px 10px 10px">
+
+                        <div style="margin: 0px 0px 0px 0px">
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">点位</label>
+                                <div class="layui-input-block">
+                                    <select id="LocationCode">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">货架</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="CarrierCode" name="CarrierCode" placeholder="请输入货架码" class="layui-input">
+                            </div>
+                        </div>
+
+                        <div class="layui-btn-group" style="float:inherit">
+                            <button type="button" class="layui-btn layui-btn-sm layui-btn-warm" id="StartOrderbtn" onclick="TakenOff()">确认下架</button>
+                            <label style="margin-right:140px"></label>
+                            <button type="button" class="layui-btn layui-btn-sm " id="TakenOnbtn" onclick="TakenOn()">上架确认</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </form>
+        <div style="float:right; width:282px; padding: 10px 10px 0px 10px">
+            <h3>   颜色说明</h3>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px">
+                <div style="height: 13px; width: 60px; background-color:#b6ff00; float: left; font-size: 20px; text-align: center; margin: 5px 25px 5px 25px;"></div>
+                <label>空闲</label>
+            </div>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px ">
+                <div style="height: 13px; width: 60px; background-color:coral; float: left;font-size:20px;text-align:center;margin:5px 25px 5px 25px;"></div>
+                <label>任务中</label>
+            </div>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px ">
+                <div style="height: 13px; width: 60px; background-color: darkgray; float: left; font-size: 20px; text-align: center; margin: 5px 25px 5px 25px;"></div>
+                <label>禁用</label>
+            </div>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px ">
+                <div style="height: 13px; width: 60px; background-color: deepskyblue; float: left; font-size: 20px; text-align: center; margin: 5px 25px 5px 25px;"></div>
+                <label>有空货架</label>
+            </div>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px">
+                <div style="height: 13px; width: 60px; background-color: darkred; float: left; font-size: 20px; text-align: center; margin: 5px 25px 5px 25px;"></div>
+                <label>有非空货架</label>
+            </div>
+            <div style="float: left; width: 180px; padding: 10px 10px 10px 10px ">
+                <div style="height: 13px; width: 60px; background-color: black; float: left; font-size: 20px; text-align: center; margin: 5px 25px 5px 25px;"></div>
+                <label>异常</label>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    //初始化加载区域
+    initCoordinateView();
+    function initCoordinateView() {
+        $.ajax({
+            type: "post",
+            url: "/Warehouse/InitView",
+            async: false,
+            data: { ScenarioCode: "YLSX" },
+            dataType: "text",
+            success: function (res) {
+                res = JSON.parse(res);
+
+                if (res.code == 200) {
+                    for (var a = 0; a < res.storages.length; a++) {
+                        $("#StorageCode").append('<option value="' + res.storages[a] + '">' + res.storages[a] + '</option>');
+                    }
+                }
+                else {
+                    layer.msg(res.msg);
+                }
+            },
+            error: function (e) {
+                layer.msg(e.msg);
+            }
+        });
+    }</script>
+
+<script>
+    layui.use(['form'], function () {
+        let form = layui.form;
+        $(document).ready(function () {
+            form.on("select", function (data) {
+                if (data.value != "") {
+                    if (data.elem.id == "StorageCode") {
+                        $("#LinePointInfo").empty();
+                        $("#LocationCode").empty();
+                        $.ajax({
+                            type: "post",
+                            async: true,
+                            url: "/YLSX/InitPointStateView",
+                            data: {
+                                'Area': $("#StorageCode").val()
+                            },
+                            dataType: "text",
+                            success: function (result) {
+                                result = JSON.parse(result);
+                                if (result.code == 200) {
+                                    if (result.points == null || result.points.length <= 0) {
+                                        layer.msg("区域不存在点位", { icon: 2, time: 1000 });
+                                    } else {
+                                        for (var a = 0; a < result.points.length; a++) {
+                                            /*console.log(a + "点：" + result.points[a].LocationCode);*/
+                                            var color = '#b6ff00';
+                                            if (result.points[a].State == 2) { color = 'coral'; }
+                                            else if (result.points[a].State == 3) { color = 'darkgray'; }
+                                            else if (result.points[a].State == 4) { color = 'crimson'; }
+                                            else if (result.points[a].State == 5) { color = 'deepskyblue'; }
+                                            else if (result.points[a].State == 6) { color = 'darkred'; }
+                                            else if (result.points[a].State == 10) { color = 'black'; }
+                                            var div_child1 = '<div id="div_child_1"  title=" ' + result.points[a].LocationName + ' " style="height: 80px; width: 80px; background-color: ' + color + '; float: left;font-size:20px;text-align:center;line-height:80px;margin:20px 25px 20px 25px;overflow:hidden;text-overflow:ellipsis;">' + result.points[a].LocationName + '</div>';
+                                            $("#LinePointInfo").append(div_child1);
+
+                                            $("#LocationCode").append('<option value="' + result.points[a].LocationCode + '">' + result.points[a].LocationName + '</option>');
+                                            form.render();
+                                        }
+
+                                    }
+                                }
+                                else if (result.code == 500) {
+                                    layer.msg(result.msg, { icon: 5, time: 800 });
+                                }
+                                else {
+                                    layer.msg(result.msg, { icon: 2, time: 1000 });
+                                }
+
+                            },
+                            error: function () {
+                                layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                            }
+                        });
+                    }
+                }
+                //alert(data.value); // 获取选中的值
+            });
+        });
+    });
+    //生成
+    function TakenOff() {
+        var aa = {};
+        aa.ScenarioCode = "YLSX";
+        aa.StorageCode = $("#StorageCode").val();
+        aa.LocationCode = $("#LocationCode").val(); 
+        aa.CarrierCode = $("#CarrierCode").val();
+        aa.TaskName = $("#TaskName").val();
+        console.log("下架信息：" + JSON.stringify(aa));
+        $.ajax({
+            type: "post",
+            async: true,
+            url: "/YLSX/TakenOff",
+            data: { 'data': JSON.stringify(aa) },
+            dataType: "text",
+            success: function (result) {
+                result = JSON.parse(result);
+                if (result.code == 200) {
+                    setTimeout(function () {
+                        parent.location.reload();
+                    }, 1000);
+                    layer.msg(result.msg, { icon: 1, time: 500 });
+                }
+                else if (result.code == 500) {
+                    layer.msg(result.msg, { icon: 2, time: 800 });
+                }
+                else {
+                    layer.msg(result.msg, { icon: 5, time: 1000 });
+                    alert(result.msg);
+                }
+
+            },
+            error: function () {
+                layer.msg("请求异常", { icon: 5, time: 3000 });
+            }
+        });
+
+    };
+    function TakenOn() {
+        var aa = {};
+        aa.ScenarioCode = "YLSX";
+        aa.StorageCode = $("#StorageCode").val();
+        aa.LocationCode = $("#LocationCode").val();
+        aa.CarrierCode = $("#CarrierCode").val();
+        $.ajax({
+            type: "post",
+            async: true,
+            url: "/YLSX/TakenOn",
+            data: { 'data': JSON.stringify(aa) },
+            dataType: "text",
+            success: function (result) {
+                result = JSON.parse(result);
+                if (result.code == 200) {
+                    setTimeout(function () {
+                        parent.location.reload();
+                    }, 1000);
+                    layer.msg(result.msg, { icon: 1, time: 500 });
+                }
+                else if (result.code == 500) {
+                    layer.msg(result.msg, { icon: 2, time: 800 });
+                }
+                else {
+                    layer.msg(result.msg, { icon: 5, time: 1000 });
+                    alert(result.msg);
+                }
+
+            },
+            error: function () {
+                layer.msg("请求异常", { icon: 5, time: 3000 });
+            }
+        });
+
+    };
+</script>
+
