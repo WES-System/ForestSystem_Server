@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
+    /// <summary>
+    /// 用户-角色 BLL
+    /// </summary>
     public class SysUserToSysRoleBll
     {
         #region 增
@@ -77,9 +80,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysusersysrole> QueryUserToRole(int page = 1, int pageSize = 10000)
+        public List<sysusersysrole> QueryUserToRole(int page = 1, int pageSize = 1000000)
         {
             List<sysusersysrole> data = new SysUserToSysRoleDal().Query(page, pageSize);
             return data;
@@ -90,9 +93,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysusersysrole> QueryUserToRoleObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<sysusersysrole> QueryUserToRoleObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new SysUserToSysRoleDal().QueryDBobj("sysusersysrole", key, val, page, pageSize);
             return data;
@@ -103,9 +106,9 @@ namespace BLL
         /// <param name="userid">用户id</param>
         /// <param name="roleid">角色id</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysusersysrole> QueryUserToRoleExp(int userid, int roleid, int page = 1, int pageSize = 10000)
+        public List<sysusersysrole> QueryUserToRoleExp(int userid, int roleid, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysusersysrole> exp = new Expressionable<sysusersysrole>();
             if (userid != 0) exp.And(o => o.userid == userid);

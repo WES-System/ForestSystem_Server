@@ -1,0 +1,137 @@
+﻿@using Model;
+<style>
+    .layui-form-item .layui-input-company {
+        width: auto;
+        padding-right: 10px;
+        line-height: 38px;
+    }
+</style>
+
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <div class="layui-form layuimini-form">
+            @foreach (outboundreturn item in ViewData["OutboundreturnModify"] as List<outboundreturn>)
+            {
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">ID</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="id" id="id" value="@item.id" readonly class="layui-btn-disabled layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">回库载具单位</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="carriertype" id="carriertype" value="@item.carriertype" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">回库载具编号</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="carriercode" id="carriercode" value="@item.carriercode" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">载具是否到位</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="isok" id="isok" value="@item.isok" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">目标usn集合</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="tlist" id="tlist" value="@item.tlist" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">剩余未出机台数</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="count" id="count" value="@item.count" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">usn出库记录</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="tlistlog" id="tlistlog" value="@item.tlistlog" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">是否出货完成</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="isdone" id="isdone" value="@item.isdone" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">IT任务单号</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="ittaskcode" id="ittaskcode" value="@item.ittaskcode" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">出发点</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="cfd" id="cfd" value="@item.cfd" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">任务单号</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="taskcode" id="taskcode" value="@item.taskcode" class="layui-input">
+                    </div>
+                </div>
+            }
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use(['upload', 'form'], function () {
+        var form = layui.form,
+            layer = layui.layer,
+            upload = layui.upload;
+       
+        //监听提交
+        form.on('submit(saveBtn)', function (data) {
+            console.log(data);
+            $.ajax({
+                type: "post",
+                async: false,
+                url: "/TabelSql/OutboundreturnSqlUpdate",
+                data: data = {
+                    id: $("#id").val(),
+                    carriertype: $("#carriertype").val(),
+                    carriercode: $("#carriercode").val(),
+                    isok: $("#isok").val(),
+                    tlist: $("#tlist").val(),
+                    count: $("#count").val(),
+                    tlistlog: $("#tlistlog").val(),
+                    isdone: $("#isdone").val(),
+                    ittaskcode: $("#ittaskcode").val(),
+                    cfd: $("#cfd").val(),
+                    taskcode: $("#taskcode").val()
+                },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 0) {
+                        layer.msg(result.msg, { icon: 1, time: 500 });
+                        setTimeout(function () {
+                            parent.location.reload();
+                        }, 1000);
+                    }
+                    else {
+                        layer.msg(result.msg, { icon: 2, time: 1500 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                }
+            });
+            return false;
+        });
+    });
+</script>

@@ -16,17 +16,17 @@ namespace BLL
         /// 单次增加
         /// </summary>
         /// <param name="data"></param>
-        public void AddRackCell(rackcellinfo data)
+        public async Task<int> AddRackCell(rackcellinfo data)
         {
-            new RackCellSqlDal().Insert(data);
+            return await new RackCellSqlDal().Insert(data);
         }
         /// <summary>
         /// 批量增加
         /// </summary>
         /// <param name="data"></param>
-        public int AddRackCellList(List<rackcellinfo> data)
+        public async Task<int> AddRackCellList(List<rackcellinfo> data)
         {
-            return new RackCellSqlDal().InsertList(data);
+            return await new RackCellSqlDal().InsertList(data);
         }
         #endregion
 
@@ -35,17 +35,17 @@ namespace BLL
         /// 主键删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteRackCell(rackcellinfo data)
+        public int DeleteRackCell(rackcellinfo data)
         {
-            new RackCellSqlDal().Delete(data);
+            return new RackCellSqlDal().Delete(data);
         }
         /// <summary>
         /// 批量删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteRackCellList(List<rackcellinfo> data)
+        public int DeleteRackCellList(List<rackcellinfo> data)
         {
-            new RackCellSqlDal().DeleteList(data);
+            return new RackCellSqlDal().DeleteList(data);
         }
         #endregion
 
@@ -54,9 +54,17 @@ namespace BLL
         /// 主键修改
         /// </summary>
         /// <param name="data"></param>
-        public void UpdateRackCell(rackcellinfo data)
+        public int UpdateRackCell(rackcellinfo data)
         {
-            new RackCellSqlDal().Update(data);
+            return new RackCellSqlDal().Update(data);
+        }
+        /// <summary>
+        /// 主键批量修改
+        /// </summary>
+        /// <param name="data"></param>
+        public int UpdateRackCellList(List<rackcellinfo> data)
+        {
+            return new RackCellSqlDal().UpdateList(data);
         }
 
         /// <summary>
@@ -66,9 +74,9 @@ namespace BLL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateRackCellObj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateRackCellObj(Dictionary<string, object> data, string key, object val)
         {
-            new RackCellSqlDal().UpdateDBobj(data, tableName, key, val);
+            return new RackCellSqlDal().UpdateDBobj(data, "rackcellinfo", key, val);
         }
         #endregion
 
@@ -77,9 +85,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<rackcellinfo> QueryRackCell(int page = 1, int pageSize = 10000)
+        public List<rackcellinfo> QueryRackCell(int page = 1, int pageSize = 1000000)
         {
             List<rackcellinfo> data = new RackCellSqlDal().Query(page, pageSize).OrderBy(o => o.id).ToList();
             return data;
@@ -90,9 +98,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<rackcellinfo> QueryRackCellObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<rackcellinfo> QueryRackCellObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new RackCellSqlDal().QueryDBobj("rackcellinfo", key, val, page, pageSize).OrderBy(o => o.id).ToList();
             return data;
@@ -100,38 +108,110 @@ namespace BLL
         /// <summary>
         /// 精准多条件查询
         /// </summary>
-        /// <param name="rolename">角色名称</param>
+        /// <param name="rci">rci</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<rackcellinfo> QueryRackCellExp(rackcellinfo rci, int page = 1, int pageSize = 10000)
+        public List<rackcellinfo> QueryRackCellExp(rackcellinfo rci, int page = 1, int pageSize = 1000000)
         {
             Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+            if (rci.id != 0) exp.And(o => o.id == rci.id);
             if (!string.IsNullOrEmpty(rci.rackcell)) exp.And(o => o.rackcell == rci.rackcell);
             if (!string.IsNullOrEmpty(rci.rack)) exp.And(o => o.rack == rci.rack);
             if (!string.IsNullOrEmpty(rci.area)) exp.And(o => o.area == rci.area);
             if (!string.IsNullOrEmpty(rci.device)) exp.And(o => o.device == rci.device);
             if (!string.IsNullOrEmpty(rci.usercallcode)) exp.And(o => o.usercallcode == rci.usercallcode);
+            if (rci.status != 0) exp.And(o => o.status == rci.status);
+            if (rci.occupy != 0) exp.And(o => o.occupy == rci.occupy);
+            if (exp.ToExpression().ToString() == "it => True") return new List<rackcellinfo>();
             var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize).OrderBy(o => o.id).ToList();
             return data;
         }
-        ///// <summary>
-        ///// 模糊多条件查询
-        ///// </summary>
-        ///// <param name="role">role</param>
-        ///// <param name="page">当前页码，默认为1</param>
-        ///// <param name="pageSize">每页显示条数，默认为10000</param>
-        ///// <returns></returns>
-        //public List<rackcellinfo> QueryRoleExpFuzzy(rackcellinfo role, int page = 1, int pageSize = 10000)
-        //{
-        //    Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
-        //    if (role.roleid != 0) exp.And(o => o.roleid == role.roleid);
-        //    if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename.Contains(role.rolename));
-        //    if (!string.IsNullOrEmpty(role.rolestatus)) exp.And(o => o.rolestatus.Contains(role.rolestatus));
-
-        //    var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize);
-        //    return data;
-        //}
+        /// <summary>
+        /// 模糊多条件查询
+        /// </summary>
+        /// <param name="rci">rci</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<rackcellinfo> QueryRackCellExpFuzzy(rackcellinfo rci, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+            if (rci.id != 0) exp.And(o => o.id == rci.id);
+            if (!string.IsNullOrEmpty(rci.rackcell)) exp.And(o => o.rackcell.Contains(rci.rackcell));
+            if (!string.IsNullOrEmpty(rci.rack)) exp.And(o => o.rack.Contains(rci.rack));
+            if (!string.IsNullOrEmpty(rci.area)) exp.And(o => o.area.Contains(rci.area));
+            if (!string.IsNullOrEmpty(rci.device)) exp.And(o => o.device.Contains(rci.device));
+            if (!string.IsNullOrEmpty(rci.usercallcode)) exp.And(o => o.usercallcode.Contains(rci.usercallcode));
+            if (rci.status != 0) exp.And(o => o.status == rci.status);
+            if (rci.occupy != 0) exp.And(o => o.occupy == rci.occupy);
+            if (exp.ToExpression().ToString() == "it => True") return new RackCellSqlDal().Query(page, pageSize);
+            var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+        public List<rackcellinfo> QueryRackCellExpFuzzy(rackcellinfo rci, ref int totalNumber, ref int totalPage, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+            if (rci.id != 0) exp.And(o => o.id == rci.id);
+            if (!string.IsNullOrEmpty(rci.rackcell)) exp.And(o => o.rackcell.Contains(rci.rackcell));
+            if (!string.IsNullOrEmpty(rci.rack)) exp.And(o => o.rack.Contains(rci.rack));
+            if (!string.IsNullOrEmpty(rci.area)) exp.And(o => o.area.Contains(rci.area));
+            if (!string.IsNullOrEmpty(rci.device)) exp.And(o => o.device.Contains(rci.device));
+            if (!string.IsNullOrEmpty(rci.usercallcode)) exp.And(o => o.usercallcode.Contains(rci.usercallcode));
+            if (rci.status != 0) exp.And(o => o.status == rci.status);
+            if (rci.occupy != 0) exp.And(o => o.occupy == rci.occupy);
+            if (exp.ToExpression().ToString() == "it => True") return new RackCellSqlDal().Query(page, pageSize, ref totalNumber, ref totalPage);
+            var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize, ref totalNumber, ref totalPage);
+            return data;
+        }
         #endregion
+
+
+        /// <summary>
+        /// [定制化功能] 模糊多条件查询得到的count
+        /// </summary>
+        /// <param name="rci">rci</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public long QueryRackCellExpFuzzyCount(rackcellinfo rci, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+            if (rci.id != 0) exp.And(o => o.id == rci.id);
+            if (!string.IsNullOrEmpty(rci.rackcell)) exp.And(o => o.rackcell.Contains(rci.rackcell));
+            if (!string.IsNullOrEmpty(rci.rack)) exp.And(o => o.rack.Contains(rci.rack));
+            if (!string.IsNullOrEmpty(rci.area)) exp.And(o => o.area.Contains(rci.area));
+            if (!string.IsNullOrEmpty(rci.device)) exp.And(o => o.device.Contains(rci.device));
+            if (!string.IsNullOrEmpty(rci.usercallcode)) exp.And(o => o.usercallcode.Contains(rci.usercallcode));
+            if (rci.status != 0) exp.And(o => o.status == rci.status);
+            if (rci.occupy != 0) exp.And(o => o.occupy == rci.occupy);
+            if (exp.ToExpression().ToString() == "it => True") return new RackCellSqlDal().Query(page, pageSize).Count();
+            var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize).Count();
+            return data;
+        }
+
+        /// <summary>
+        /// [定制化功能] 根据rackcell批量查询rackcell列表里的数据
+        /// </summary>
+        /// <param name="idList">menu的ids</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<rackcellinfo> QueryRackCellExpList(List<string> rackcellList, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+
+            exp.And(o => rackcellList.Contains(o.rackcell));
+            var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+        public List<rackcellinfo> QueryUserCallCodeExpList(List<string> usercallcodeList, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<rackcellinfo> exp = new Expressionable<rackcellinfo>();
+
+            exp.And(o => usercallcodeList.Contains(o.usercallcode));
+            var data = new RackCellSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
     }
 }

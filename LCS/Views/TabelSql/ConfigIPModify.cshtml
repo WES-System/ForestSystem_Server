@@ -1,0 +1,98 @@
+﻿@using Model;
+<style>
+    .layui-form-item .layui-input-company {
+        width: auto;
+        padding-right: 10px;
+        line-height: 38px;
+    }
+</style>
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <div class="layui-form layuimini-form">
+            @foreach (configip item in ViewData["ciList"] as List<configip>)
+            {
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">id</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="id" id="id" value="@item.id" readonly class="layui-btn-disabled layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">该IP的名称</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="ipname" id="ipname" value="@item.ipname" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label required">IP</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="ip" id="ip" value="@item.ip" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label ">PORT</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="port" id="port" value="@item.port" class="layui-input">
+                    </div>
+                </div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label ">IP详情描述</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="ipdetails" id="ipdetails" value="@item.ipdetails" class="layui-input">
+                    </div>
+                </div>
+            }
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn" id="saveBtn">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).keydown(function (event) {
+        if (event.keyCode == 13) {
+            document.getElementById("saveBtn").click();
+        }
+    })
+    layui.use(['upload', 'form'], function () {
+        var form = layui.form,
+            layer = layui.layer;
+
+        //监听提交
+        form.on('submit(saveBtn)', function (data) {
+
+            $.ajax({
+                type: "post",
+                async: false,
+                url: "/TabelSql/ConfigIPSqlUpdate",
+                data: data = {
+                    id: $("#id").val(),
+                    ipname: $("#ipname").val(),
+                    ip: $("#ip").val(),
+                    port: $("#port").val(),
+                    ipdetails: $("#ipdetails").val()
+                },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 500 });
+                        setTimeout(function () {
+                            parent.location.reload();
+                        }, 1000);
+                    }
+                    else {
+                        layer.msg(result.msg, { icon: 2, time: 1500 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                }
+            });
+            return false;
+        });
+    });
+</script>

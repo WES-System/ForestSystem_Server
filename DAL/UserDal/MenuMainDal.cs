@@ -75,8 +75,18 @@ namespace DAL
         /// <returns>返回List<UserInfo></returns>
         public List<menumaininfo> Query(int page, int pageSize)
         {
-            List<menumaininfo> data = DataBase.db.Queryable<menumaininfo>().ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<menumaininfo> data = dbNew.Queryable<menumaininfo>().ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -90,8 +100,18 @@ namespace DAL
         /// <returns>返回List</returns>
         public List<menumaininfo> QueryDBobj(string tableName, string key, object val, int page, int pageSize)
         {
-            List<menumaininfo> data = DataBase.db.Queryable<menumaininfo>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<menumaininfo> data = dbNew.Queryable<menumaininfo>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -103,8 +123,18 @@ namespace DAL
         /// <returns></returns>
         public List<menumaininfo> QueryDBobj(Expressionable<menumaininfo> exp, int page, int pageSize)
         {
-            List<menumaininfo> data = DataBase.db.Queryable<menumaininfo>().Where(exp.ToExpression()).ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<menumaininfo> data = dbNew.Queryable<menumaininfo>().Where(exp.ToExpression()).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
     }
 }

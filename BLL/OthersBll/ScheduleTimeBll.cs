@@ -76,7 +76,7 @@ namespace BLL
         /// 查询整张表
         /// </summary>
         /// <returns></returns>
-        public List<scheduletime> qq1(int page = 1, int limit = 10000)
+        public List<scheduletime> qq1(int page = 1, int limit = 1000000)
         {
             List<scheduletime> tt = new ScheduleTimeDal().Query(page, limit);
             return tt;
@@ -93,12 +93,12 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <returns></returns>
-        public List<scheduletime> qq21(string tableName, string key, object val, int page = 1, int limit = 10000)
+        public List<scheduletime> qq21(string tableName, string key, object val, int page = 1, int limit = 1000000)
         {
             var data = new ScheduleTimeDal().QueryDBobj1(tableName, key, val, page, limit);
             return data;
         }
-        public List<scheduletime> qq2(string tableName, string key, object val, int page = 1, int limit = 10000)
+        public List<scheduletime> qq2(string tableName, string key, object val, int page = 1, int limit = 1000000)
         {
             var data = new ScheduleTimeDal().QueryDBobj(tableName, key, val, page, limit);
             return data;

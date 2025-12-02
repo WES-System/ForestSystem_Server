@@ -1,0 +1,342 @@
+﻿
+<head>
+    <meta charset="utf-8">
+    <title>主页一</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+</head>
+<style>
+    .layui-top-box {
+        padding: 40px 20px 20px 20px;
+        color: #fff
+    }
+
+    .panel {
+        margin-bottom: 17px;
+        background-color: #fff;
+        border: 1px solid transparent;
+        border-radius: 3px;
+        -webkit-box-shadow: 0 1px 1px rgba(0,0,0,.05);
+        box-shadow: 0 1px 1px rgba(0,0,0,.05)
+    }
+
+    .panel-body {
+        padding: 15px
+    }
+
+    .panel-title {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 14px;
+        color: inherit
+    }
+
+    .label {
+        display: inline;
+        padding: .2em .6em .3em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25em;
+        margin-top: .3em;
+    }
+
+    .layui-red {
+        color: red
+    }
+
+    .main_btn > p {
+        height: 40px;
+    }
+</style>
+<body>
+    <div class="layuimini-container">
+        <div class="layuimini-main layui-top-box">
+            <div class="layui-row layui-col-space10">
+
+                <div class="layui-col-md3">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="panel layui-bg-cyan">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label pull-right layui-bg-blue">实时</span>
+                                    <h5>入库任务</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <h1 id="INOrderTotal" class="no-margins">1234</h1>
+                                    <i class="fa fa-commenting"> 未完成</i><div class="stat-percent font-bold text-gray" id="INOrderUnfinished">1234</div>
+                                    <small>当天任务总数(搬运任务)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layui-col-md3">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="panel layui-bg-blue">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label pull-right layui-bg-cyan">实时</span>
+                                    <h5>出库任务</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <h1 id="OutOrderTotal" class="no-margins">1234</h1>
+                                    <i class="fa fa-commenting"> 未完成</i><div id="OutOrderUnfinished" class="stat-percent font-bold text-gray">1234</div>
+                                    <small>当天任务总数(搬运任务)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layui-col-md3">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="panel layui-bg-green">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label pull-right layui-bg-orange">实时</span>
+                                    <h5>理货任务</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <h1 id="TallyOrderTotal" class="no-margins">1234</h1>
+                                    <i class="fa fa-commenting"> 未完成</i><div id="TallyOrderUnfinished" class="stat-percent font-bold text-gray">1234</div>
+                                    <small>当天任务总数(搬运任务)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layui-col-md3">
+                    <div class="col-xs-6 col-md-3">
+                        <div class="panel layui-bg-orange">
+                            <div class="panel-body">
+                                <div class="panel-title">
+                                    <span class="label pull-right layui-bg-green">实时</span>
+                                    <h5>当前库存</h5>
+                                </div>
+                                <div class="panel-content">
+                                    <h1 id="InventoryTotal" class="no-margins">1234</h1>
+                                    <i class="fa fa-commenting">...</i><div id="Inventory" class="stat-percent font-bold text-gray">1234</div>
+                                    <small>当前机台总数</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="layui-col-md6">
+            <div class="layui-card">
+                <div class="layui-card-header"><i class="fa fa-credit-card icon icon-blue"></i>看板/报表 待开发...</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space10 layuimini-qiuck">
+                        <div class="layui-col-xs3 layuimini-qiuck-module">
+                            <a href="javascript:;" layuimini-content-href="/ReportFrom/OutMessageView" data-title="出库看板" data-icon="fa fa-window-maximize">
+                                <i class="fa fa-window-maximize"></i>
+                                <cite>出库看板</cite>
+                            </a>
+                        </div>
+                        <div class="layui-col-xs3 layuimini-qiuck-module">
+                            <a href="javascript:;" layuimini-content-href="page/setting.html" data-title="库存详情" data-icon="fa fa-archive">
+                                <i class="fa fa-gears"></i>
+                                <cite>库存详情</cite>
+                            </a>
+                        </div>
+                        <div class="layui-col-xs3 layuimini-qiuck-module">
+                            <a href="javascript:;" layuimini-content-href="page/table.html" data-title="机台出入库详情" data-icon="fa fa-file-text">
+                                <i class="fa fa-file-text"></i>
+                                <cite>机台出入库统计</cite>
+                            </a>
+                        </div>
+                        <div class="layui-col-xs3 layuimini-qiuck-module">
+                            <a href="javascript:;" layuimini-content-href="page/icon.html" data-title="待定..." data-icon="fa fa-dot-circle-o">
+                                <i class="fa fa-dot-circle-o"></i>
+                                <cite>待定...</cite>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="layui-box">
+            <div class="layui-row layui-col-space10">
+                <div class="layui-col-md12">
+                    <blockquote class="layui-elem-quote main_btn">
+                        当前版本：V1.6.4
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+
+        <div class="layui-box">
+            <div class="layui-row layui-col-space10">
+
+                <div class="layui-col-md6">
+                    <table class="layui-table">
+                        <colgroup>
+                            <col width="150">
+                            <col width="200">
+                            <col>
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>版本</th>
+                                <th>启用时间</th>
+                                <th>描述</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>V1.7</td>
+                                <td>敬请期待...</td>
+                                <td>查询报表功能/出库详情显示</td>
+                            </tr>
+                            <tr>
+                                <td>V1.6</td>
+                                <td>2025-10-26</td>
+                                <td>CTU新逻辑/首页数据统计显示/出入库任务统计/Close逻辑变更</td>
+                            </tr>
+                            <tr>
+                                <td>V1.5</td>
+                                <td>2025-10-23</td>
+                                <td>库区出库/料框理货</td>
+                            </tr>
+                            <tr>
+                                <td>V1.4</td>
+                                <td>2025-10-21</td>
+                                <td>增加所有任务记录/手动下架配置IP区分</td>
+                            </tr>
+                            <tr>
+                                <td>V1.3</td>
+                                <td>2025-10-16</td>
+                                <td>优化出库任务丢失BUG，任务记录、出库任务区域互转上线</td>
+                            </tr>
+                            <tr>
+                                <td>V1.2</td>
+                                <td>2025-10-8</td>
+                                <td>优化上位机交互，增加夹爪模式/上位机任务重发</td>
+                            </tr>
+                            <tr>
+                                <td>V1.1</td>
+                                <td>2025-9-23</td>
+                                <td>双夹爪红机台过渡版本</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="layui-col-md6">
+                    <ul class="layui-timeline">
+                        <li class="layui-timeline-item">
+                            <i class="layui-icon layui-timeline-axis">&#xe63f;</i>
+                            <div class="layui-timeline-content layui-text">
+                                <h3 class="layui-timeline-title">版本记录</h3>
+                                <ul>
+                                    <li>V1.6.4..Close逻辑变更，解决空满框错误;增加入库/理货搬运USN<i class="layui-icon"></i></li>
+                                    <li>V1.6.3..出库交互方式修改可配置HTTP/SOCKET<i class="layui-icon"></i></li>
+                                    <li>V1.6.2..出入库任务统计修改及增加内容,手动下架MoveRack修改<i class="layui-icon"></i></li>
+                                    <li>V1.6.1..码板双夹爪交互修改<i class="layui-icon"></i></li>
+                                    <li>V1.5.1..修复出库设置卡顿问题；修复RCS返回任务未查询问题；首页数据统计<i class="layui-icon"></i></li>
+                                    <li>V1.4.2..手动刷枪参数调整;库区出库测试;CTU新逻辑测试<i class="layui-icon"></i></li>
+                                    <li>V1.4.1..手动下架点绑定IP，区分电脑作业;<i class="layui-icon"></i></li>
+                                    <li>V1.3.2..入库、理货任务增加记录;<i class="layui-icon"></i></li>
+                                    <li>V1.3.1..出库任务增加outtask记录;<i class="layui-icon"></i></li>
+                                    <li>V1.2.4..出库任务区域互转,整IT任务互转 & 勾选任务互转 初步完成;<i class="layui-icon"></i></li>
+                                    <li>V1.2.3..出库任务丢失异常修复;<i class="layui-icon"></i></li>
+                                    <li>V1.2.2..出库重发上位机功能bug修复<i class="layui-icon"></i></li>
+                                    <li>V1.2.1..呼叫任务与任务下发上位机 分离完成 互不干涉<i class="layui-icon"></i></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="layui-timeline-item">
+                            <i class="layui-icon layui-timeline-axis">&#xe63f;</i>
+                            <div class="layui-timeline-content layui-text">
+                                <h3 class="layui-timeline-title">版本以前</h3>
+                                <ul>
+                                    <li>2025年9月27号..①增加出库上位机重发</li>
+                                    <li>2025年9月26号..①增加出库配置夹爪模式功能:1-单,2-双</li>
+                                    <li>2025年9月24号..①为出库任务区域互转功能出库表与队列表的变更；</li>
+                                    <li>2025年9月23号..①针对理货任务的优化;②出库设置UI上新，table下拉选择器</li>
+                                    <li>2025年9月22号..①出库到位优化;②上位机交互增加重发次数(失败写入操作日志)</li>
+                                    <li>2025年9月20号..①出库增加功能by出库区域停止启用;②优化bug,避免双线程</li>
+                                    <li>2025年9月19号..码垛超时0.5H->1H<i class="layui-icon"></i></li>
+                                    <li>2025年9月18号..①CTU任务bug优化，防止同一个CTU下发五个任务；②2#码板机 双夹爪上线</li>
+                                    <li>2025年9月12号..CTU出库顶格满四发车与CTU出库单巷道(出库区域)单车执行上线<i class="layui-icon"></i></li>
+                                    <li>2025年8月26号..出库机台抛送区域划分，自动码板2#测试上线 <i class="layui-icon"></i></li>
+                                    <li>2025年8月16号..二级缓存新逻辑上线“<em>效率基本提升30%</em>” <i class="layui-icon"></i></li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="layui-timeline-item">
+                            <i class="layui-icon layui-timeline-axis">&#xe63f;</i>
+                            <div class="layui-timeline-content layui-text">
+                                <div class="layui-timeline-title">过去</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setInterval("getStatistics()", 10000);
+        function getStatistics() {
+            $.ajax({
+                type: "post",
+                async: true,
+                url: "/ReportFrom/WelcomeViewData",
+                data: {},
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        $('#INOrderTotal').text(result.data.INOrderTotal);
+                        $('#INOrderUnfinished').text(result.data.INOrderUnfinished);
+                        $('#OutOrderTotal').text(result.data.OutOrderTotal);
+                        $('#OutOrderUnfinished').text(result.data.OutOrderUnfinished);
+                        $('#TallyOrderTotal').text(result.data.TallyOrderTotal);
+                        $('#TallyOrderUnfinished').text(result.data.TallyOrderUnfinished);
+                        $('#InventoryTotal').text(result.data.InventoryTotal);
+                        $('#Inventory').text(result.data.Inventory);
+                    }
+                    else if (result.code == 101) {
+                        layer.msg(result.msg, { icon: 2, time: 500 });
+                    }
+                    else if (result.code == 100) {
+                        layer.msg(result.msg, { icon: 5, time: 800 });
+                    }
+                    else if (result.code == 102) {
+                        layer.msg(result.msg, { icon: 7, time: 800 });
+                    }
+
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                }
+            });
+        }
+    </script>
+
+    <script>
+        layui.use(['form', 'miniTab'], function () {
+            var form = layui.form,
+                layer = layui.layer,
+                miniTab = layui.miniTab;
+            miniTab.listen();
+        });
+    </script>
+
+</body>

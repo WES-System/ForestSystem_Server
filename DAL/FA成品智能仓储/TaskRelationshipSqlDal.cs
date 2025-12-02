@@ -14,45 +14,45 @@ namespace DAL
         /// 单条数据插入
         /// </summary>
         /// <param name="data">插入的数据</param>
-        public void Insert(taskrelationship data)
+        public async Task<int> Insert(taskrelationship data)
         {
-            DataBase.InsertDB(data);
+            return await DataBase.InsertDB(data);
         }
 
         /// <summary>
         /// 多条数据存list插入
         /// </summary>
         /// <param name="data">插入的list</param>
-        public int InsertList(List<taskrelationship> data)
+        public async Task<int> InsertList(List<taskrelationship> data)
         {
-            return DataBase.InsertDB(data);
+            return await DataBase.InsertDB(data);
         }
 
         /// <summary>
         /// 单条数据删除
         /// </summary>
         /// <param name="data">删除的数据</param>
-        public void Delete(taskrelationship data)
+        public int Delete(taskrelationship data)
         {
-            DataBase.DeleteDB(data);
+            return DataBase.DeleteDB(data);
         }
 
         /// <summary>
         /// 多条数据存list删除
         /// </summary>
         /// <param name="data">删除的list</param>
-        public void DeleteList(List<taskrelationship> data)
+        public int DeleteList(List<taskrelationship> data)
         {
-            DataBase.DeleteDB(data);
+            return DataBase.DeleteDB(data);
         }
 
         /// <summary>
         /// 单条数据修改
         /// </summary>
         /// <param name="data">修改的数据</param>
-        public void Update(taskrelationship data)
+        public int Update(taskrelationship data)
         {
-            DataBase.UpdataDB(data);
+            return DataBase.UpdataDB(data);
         }
 
         /// <summary>
@@ -62,9 +62,9 @@ namespace DAL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateDBobj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateDBobj(Dictionary<string, object> data, string tableName, string key, object val)
         {
-            DataBase.UpdataDB(data, tableName, key, val);
+            return DataBase.UpdataDB(data, tableName, key, val);
         }
 
         /// <summary>
@@ -75,8 +75,33 @@ namespace DAL
         /// <returns>返回List<UserInfo></returns>
         public List<taskrelationship> Query(int page, int pageSize)
         {
-            List<taskrelationship> data = DataBase.db.Queryable<taskrelationship>().ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<taskrelationship> data = dbNew.Queryable<taskrelationship>().OrderByDescending(o => o.id).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
+        }
+        public List<taskrelationship> Query(int page, int pageSize, ref int totalNumber, ref int totalPage)
+        {
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<taskrelationship> data = dbNew.Queryable<taskrelationship>().OrderByDescending(o => o.id).ToPageList(page, pageSize, ref totalNumber, ref totalPage);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -90,8 +115,18 @@ namespace DAL
         /// <returns>返回List</returns>
         public List<taskrelationship> QueryDBobj(string tableName, string key, object val, int page, int pageSize)
         {
-            List<taskrelationship> data = DataBase.db.Queryable<taskrelationship>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<taskrelationship> data = dbNew.Queryable<taskrelationship>().AS($"{tableName}").Where($"\"{key}\"='{val}'").OrderByDescending(o => o.id).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -103,8 +138,33 @@ namespace DAL
         /// <returns></returns>
         public List<taskrelationship> QueryDBobj(Expressionable<taskrelationship> exp, int page, int pageSize)
         {
-            List<taskrelationship> data = DataBase.db.Queryable<taskrelationship>().Where(exp.ToExpression()).ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<taskrelationship> data = dbNew.Queryable<taskrelationship>().Where(exp.ToExpression()).OrderByDescending(o => o.id).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
+        }
+        public List<taskrelationship> QueryDBobj(Expressionable<taskrelationship> exp, int page, int pageSize, ref int totalNumber, ref int totalPage)
+        {
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<taskrelationship> data = dbNew.Queryable<taskrelationship>().Where(exp.ToExpression()).OrderByDescending(o => o.id).ToPageList(page, pageSize, ref totalNumber, ref totalPage);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
     }
 }

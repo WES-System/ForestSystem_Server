@@ -75,8 +75,18 @@ namespace DAL
         /// <returns>返回List<UserInfo></returns>
         public List<sysrole> Query(int page, int pageSize)
         {
-            List<sysrole> data = DataBase.db.Queryable<sysrole>().ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysrole> data = dbNew.Queryable<sysrole>().ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -90,8 +100,18 @@ namespace DAL
         /// <returns>返回List</returns>
         public List<sysrole> QueryDBobj(string tableName, string key, object val, int page, int pageSize)
         {
-            List<sysrole> data = DataBase.db.Queryable<sysrole>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysrole> data = dbNew.Queryable<sysrole>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -103,8 +123,18 @@ namespace DAL
         /// <returns></returns>
         public List<sysrole> QueryDBobj(Expressionable<sysrole> exp, int page, int pageSize)
         {
-            List<sysrole> data = DataBase.db.Queryable<sysrole>().Where(exp.ToExpression()).ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysrole> data = dbNew.Queryable<sysrole>().Where(exp.ToExpression()).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
     }
 }

@@ -1,0 +1,97 @@
+﻿<style>
+    .layui-form-item .layui-input-company {
+        width: auto;
+        padding-right: 10px;
+        line-height: 38px;
+    }
+</style>
+
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <div class="layui-form layuimini-form">
+
+            <div class="layui-form-item">
+                <label class="layui-form-label required">UserID</label>
+                <div class="layui-input-block">
+                    <input type="text" name="userid" id="userid" value="@ViewBag.userinfo.userid" readonly class="layui-btn-disabled layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">登录账号</label>
+                <div class="layui-input-block">
+                    <input type="text" name="accountnumber" id="accountnumber" value="@ViewBag.userinfo.accountnumber" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">用户用名</label>
+                <div class="layui-input-block">
+                    <input type="text" name="username" id="username" value="@ViewBag.userinfo.name" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">登录IP</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ip" id="ip" readonly value="@ViewBag.userinfo.ip" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">邮箱地址</label>
+                <div class="layui-input-block">
+                    <input type="text" name="emailaddress" id="emailaddress" value="@ViewBag.userinfo.emailaddress" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">所在部门</label>
+                <div class="layui-input-block">
+                    <input type="text" name="department" id="department" value="@ViewBag.userinfo.department" class="layui-input">
+                </div>
+            </div>
+
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    layui.use(['upload', 'form'], function () {
+        var form = layui.form,
+            layer = layui.layer;
+        //监听提交
+        form.on('submit(saveBtn)', function (data) {
+            console.log(data);
+            $.ajax({
+                type: "post",
+                async: false,
+                url: "/User/UpdateUserInfo",
+                data: data = {
+                    userid: $("#userid").val(),
+                    accountnumber: $("#accountnumber").val(),
+                    username: $("#username").val(),
+                    ip: $("#ip").val(),
+                    emailaddress: $("#emailaddress").val(),
+                    department: $("#department").val(),
+                },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 1500 });
+                        setTimeout(function () {
+                            location.reload();
+                        }, 1000);
+                    }
+                    else {
+                        layer.msg(result.msg, { icon: 2, time: 1500 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                }
+            });
+            return false;
+        });
+    });
+</script>

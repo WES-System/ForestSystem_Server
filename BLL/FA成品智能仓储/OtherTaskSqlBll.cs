@@ -16,17 +16,17 @@ namespace BLL
         /// 单次增加
         /// </summary>
         /// <param name="data"></param>
-        public void AddOtherTask(othertaskinfo data)
+        public async Task<int> AddOtherTask(othertaskinfo data)
         {
-            new OtherTaskSqlDal().Insert(data);
+            return await new OtherTaskSqlDal().Insert(data);
         }
         /// <summary>
         /// 批量增加
         /// </summary>
         /// <param name="data"></param>
-        public int AddOtherTaskList(List<othertaskinfo> data)
+        public async Task<int> AddOtherTaskList(List<othertaskinfo> data)
         {
-            return new OtherTaskSqlDal().InsertList(data);
+            return await new OtherTaskSqlDal().InsertList(data);
         }
         #endregion
 
@@ -35,17 +35,17 @@ namespace BLL
         /// 主键删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteOtherTask(othertaskinfo data)
+        public int DeleteOtherTask(othertaskinfo data)
         {
-            new OtherTaskSqlDal().Delete(data);
+            return new OtherTaskSqlDal().Delete(data);
         }
         /// <summary>
         /// 批量删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteOtherTaskList(List<othertaskinfo> data)
+        public int DeleteOtherTaskList(List<othertaskinfo> data)
         {
-            new OtherTaskSqlDal().DeleteList(data);
+            return new OtherTaskSqlDal().DeleteList(data);
         }
         #endregion
 
@@ -54,9 +54,9 @@ namespace BLL
         /// 主键修改
         /// </summary>
         /// <param name="data"></param>
-        public void UpdateOtherTask(othertaskinfo data)
+        public int UpdateOtherTask(othertaskinfo data)
         {
-            new OtherTaskSqlDal().Update(data);
+            return new OtherTaskSqlDal().Update(data);
         }
 
         /// <summary>
@@ -66,9 +66,9 @@ namespace BLL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateOtherTaskObj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateOtherTaskObj(Dictionary<string, object> data, string tableName, string key, object val)
         {
-            new OtherTaskSqlDal().UpdateDBobj(data, tableName, key, val);
+            return new OtherTaskSqlDal().UpdateDBobj(data, tableName, key, val);
         }
         #endregion
 
@@ -77,9 +77,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<othertaskinfo> QueryOtherTask(int page = 1, int pageSize = 10000)
+        public List<othertaskinfo> QueryOtherTask(int page = 1, int pageSize = 1000000)
         {
             List<othertaskinfo> data = new OtherTaskSqlDal().Query(page, pageSize);
             return data;
@@ -90,45 +90,108 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<othertaskinfo> QueryOtherTaskObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<othertaskinfo> QueryOtherTaskObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new OtherTaskSqlDal().QueryDBobj("othertaskinfo", key, val, page, pageSize);
             return data;
         }
-        ///// <summary>
-        ///// 精准多条件查询
-        ///// </summary>
-        ///// <param name="rolename">角色名称</param>
-        ///// <param name="page">当前页码，默认为1</param>
-        ///// <param name="pageSize">每页显示条数，默认为10000</param>
-        ///// <returns></returns>
-        //public List<othertaskinfo> QueryRoleExp(othertaskinfo role, int page = 1, int pageSize = 10000)
-        //{
-        //    Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
-        //    if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename == role.rolename);
-        //    if (!string.IsNullOrEmpty(role.rolestatus)) exp.And(o => o.rolestatus == role.rolestatus);
-        //    var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize);
-        //    return data;
-        //}
-        ///// <summary>
-        ///// 模糊多条件查询
-        ///// </summary>
-        ///// <param name="role">role</param>
-        ///// <param name="page">当前页码，默认为1</param>
-        ///// <param name="pageSize">每页显示条数，默认为10000</param>
-        ///// <returns></returns>
-        //public List<othertaskinfo> QueryRoleExpFuzzy(othertaskinfo role, int page = 1, int pageSize = 10000)
-        //{
-        //    Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
-        //    if (role.roleid != 0) exp.And(o => o.roleid == role.roleid);
-        //    if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename.Contains(role.rolename));
-        //    if (!string.IsNullOrEmpty(role.rolestatus)) exp.And(o => o.rolestatus.Contains(role.rolestatus));
-
-        //    var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize);
-        //    return data;
-        //}
+        /// <summary>
+        /// 精准多条件查询
+        /// </summary>
+        /// <param name="oti">oti</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<othertaskinfo> QueryOtherTaskExp(othertaskinfo oti, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
+            if (oti.id != 0) exp.And(o => o.id == oti.id);
+            if (!string.IsNullOrEmpty(oti.ittaskcode)) exp.And(o => o.ittaskcode == oti.ittaskcode);
+            if (!string.IsNullOrEmpty(oti.scene)) exp.And(o => o.scene == oti.scene);
+            if (!string.IsNullOrEmpty(oti.system)) exp.And(o => o.system == oti.system);
+            if (!string.IsNullOrEmpty(oti.tasktype)) exp.And(o => o.tasktype == oti.tasktype);
+            if (!string.IsNullOrEmpty(oti.workstation)) exp.And(o => o.workstation == oti.workstation);
+            if (!string.IsNullOrEmpty(oti.upn)) exp.And(o => o.upn == oti.upn);
+            if (!string.IsNullOrEmpty(oti.plant)) exp.And(o => o.plant == oti.plant);
+            if (!string.IsNullOrEmpty(oti.rack)) exp.And(o => o.rack == oti.rack);
+            if (!string.IsNullOrEmpty(oti.isdone)) exp.And(o => o.isdone == oti.isdone);
+            if (!string.IsNullOrEmpty(oti.remark)) exp.And(o => o.remark == oti.remark);
+            if (exp.ToExpression().ToString() == "it => True") return new List<othertaskinfo>();
+            var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+        /// <summary>
+        /// 模糊多条件查询
+        /// </summary>
+        /// <param name="oti">oti</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<othertaskinfo> QueryOtherTaskExpFuzzy(othertaskinfo oti, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
+            if (oti.id != 0) exp.And(o => o.id == oti.id);
+            if (!string.IsNullOrEmpty(oti.ittaskcode)) exp.And(o => o.ittaskcode.Contains(oti.ittaskcode));
+            if (!string.IsNullOrEmpty(oti.scene)) exp.And(o => o.scene.Contains(oti.scene));
+            if (!string.IsNullOrEmpty(oti.system)) exp.And(o => o.system.Contains(oti.system));
+            if (!string.IsNullOrEmpty(oti.tasktype)) exp.And(o => o.tasktype.Contains(oti.tasktype));
+            if (!string.IsNullOrEmpty(oti.workstation)) exp.And(o => o.workstation.Contains(oti.workstation));
+            if (!string.IsNullOrEmpty(oti.upn)) exp.And(o => o.upn.Contains(oti.upn));
+            if (!string.IsNullOrEmpty(oti.plant)) exp.And(o => o.plant.Contains(oti.plant));
+            if (!string.IsNullOrEmpty(oti.rack)) exp.And(o => o.rack.Contains(oti.rack));
+            if (!string.IsNullOrEmpty(oti.isdone)) exp.And(o => o.isdone.Contains(oti.isdone));
+            if (!string.IsNullOrEmpty(oti.remark)) exp.And(o => o.remark.Contains(oti.remark));
+            if (exp.ToExpression().ToString() == "it => True") return new OtherTaskSqlDal().Query(page, pageSize);
+            var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+        public List<othertaskinfo> QueryOtherTaskExpFuzzy(othertaskinfo oti, ref int totalNumber, ref int totalPage, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
+            if (oti.id != 0) exp.And(o => o.id == oti.id);
+            if (!string.IsNullOrEmpty(oti.ittaskcode)) exp.And(o => o.ittaskcode.Contains(oti.ittaskcode));
+            if (!string.IsNullOrEmpty(oti.scene)) exp.And(o => o.scene.Contains(oti.scene));
+            if (!string.IsNullOrEmpty(oti.system)) exp.And(o => o.system.Contains(oti.system));
+            if (!string.IsNullOrEmpty(oti.tasktype)) exp.And(o => o.tasktype.Contains(oti.tasktype));
+            if (!string.IsNullOrEmpty(oti.workstation)) exp.And(o => o.workstation.Contains(oti.workstation));
+            if (!string.IsNullOrEmpty(oti.upn)) exp.And(o => o.upn.Contains(oti.upn));
+            if (!string.IsNullOrEmpty(oti.plant)) exp.And(o => o.plant.Contains(oti.plant));
+            if (!string.IsNullOrEmpty(oti.rack)) exp.And(o => o.rack.Contains(oti.rack));
+            if (!string.IsNullOrEmpty(oti.isdone)) exp.And(o => o.isdone.Contains(oti.isdone));
+            if (!string.IsNullOrEmpty(oti.remark)) exp.And(o => o.remark.Contains(oti.remark));
+            if (exp.ToExpression().ToString() == "it => True") return new OtherTaskSqlDal().Query(page, pageSize, ref totalNumber, ref totalPage);
+            var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize, ref totalNumber, ref totalPage);
+            return data;
+        }
         #endregion
+
+
+        /// <summary>
+        /// [定制化功能] 模糊多条件查询得到的count
+        /// </summary>
+        /// <param name="oti">oti</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public long QueryOtherTaskExpFuzzyCount(othertaskinfo oti, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<othertaskinfo> exp = new Expressionable<othertaskinfo>();
+            if (oti.id != 0) exp.And(o => o.id == oti.id);
+            if (!string.IsNullOrEmpty(oti.ittaskcode)) exp.And(o => o.ittaskcode.Contains(oti.ittaskcode));
+            if (!string.IsNullOrEmpty(oti.scene)) exp.And(o => o.scene.Contains(oti.scene));
+            if (!string.IsNullOrEmpty(oti.system)) exp.And(o => o.system.Contains(oti.system));
+            if (!string.IsNullOrEmpty(oti.tasktype)) exp.And(o => o.tasktype.Contains(oti.tasktype));
+            if (!string.IsNullOrEmpty(oti.workstation)) exp.And(o => o.workstation.Contains(oti.workstation));
+            if (!string.IsNullOrEmpty(oti.upn)) exp.And(o => o.upn.Contains(oti.upn));
+            if (!string.IsNullOrEmpty(oti.plant)) exp.And(o => o.plant.Contains(oti.plant));
+            if (!string.IsNullOrEmpty(oti.rack)) exp.And(o => o.rack.Contains(oti.rack));
+            if (!string.IsNullOrEmpty(oti.isdone)) exp.And(o => o.isdone.Contains(oti.isdone));
+            if (!string.IsNullOrEmpty(oti.remark)) exp.And(o => o.remark.Contains(oti.remark));
+            if (exp.ToExpression().ToString() == "it => True") return new OtherTaskSqlDal().Query(page, pageSize).Count();
+            var data = new OtherTaskSqlDal().QueryDBobj(exp, page, pageSize).Count();
+            return data;
+        }
     }
 }

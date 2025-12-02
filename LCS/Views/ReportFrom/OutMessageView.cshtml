@@ -1,0 +1,67 @@
+﻿<div class="layuimini-container">
+    <div class="layuimini-main">
+        <fieldset class="table-search-fieldset">
+            <legend>自动码板一</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-inline">
+                        <label class="layui-form-label" id="AutoPacking1">出库</label>
+                        <label class="layui-form-label" id="AutoPacking1">机台USN</label>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+    </div>
+    <div class="layuimini-main">
+        <fieldset class="table-search-fieldset">
+            <legend>自动码板二</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-inline">
+                        <label class="layui-form-label" id="1">机台USN</label>
+                        <label class="layui-form-label" id="2">机台USN</label>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+    </div>
+    <h3>说明</h3>
+    <p>1.日志查询：操作日志--操作模块(搜)-出库;操作动作(搜)-手动刷枪</p>
+    <p>2.显示无数据情况：①货架未到位/无任务情况;②电脑IP未配置</p>
+</div>
+
+
+
+
+
+<audio id="beepSound" preload="auto">
+    <source src="@Url.Content("~/Sounds/第57次取消发送.mp3")" type="audio/mpeg">
+    您的浏览器不支持音频元素。
+</audio>
+<audio id="FailSound" preload="auto">
+    <source src="@Url.Content("~/Sounds/Fail1.wav")" type="audio/wav">
+    <source src="@Url.Content("~/Sounds/Fail2.wav")" type="audio/wav">
+    您的浏览器不支持音频元素。
+</audio>
+<audio id="SuccessSound" preload="auto">
+    <source src="@Url.Content("~/Sounds/Success1.wav")" type="audio/wav">
+    <source src="@Url.Content("~/Sounds/Success2.wav")" type="audio/wav">
+    您的浏览器不支持音频元素。
+</audio>
+<script>
+    function playSound() {
+        var audio = document.getElementById('beepSound');
+        audio.currentTime = 0; // 重置播放位置，以实现连续点击时重新播放
+        audio.play();
+    }
+    function playFailSound() {
+        var audio = document.getElementById('FailSound');
+        audio.currentTime = 0; // 重置播放位置，以实现连续点击时重新播放
+        audio.play();
+    }
+    function playSuccessSound() {
+        var audio = document.getElementById('SuccessSound');
+        audio.currentTime = 0; // 重置播放位置，以实现连续点击时重新播放
+        audio.play();
+    }
+</script>

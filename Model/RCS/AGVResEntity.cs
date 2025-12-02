@@ -11,6 +11,8 @@
         /// </summary>
         //[JsonProperty("code")]
         public string Code { get; set; }
+        public string errorCode { get; set; }
+        public string code { get; set; }
         /// <summary>
         /// 消息
         /// </summary>

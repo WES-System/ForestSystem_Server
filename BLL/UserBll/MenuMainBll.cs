@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
+    /// <summary>
+    /// 菜单主题 BLL
+    /// </summary>
     public class MenuMainBll
     {
         #region 增
@@ -77,9 +80,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<menumaininfo> QueryMenu(int page = 1, int pageSize = 10000)
+        public List<menumaininfo> QueryMenu(int page = 1, int pageSize = 1000000)
         {
             List<menumaininfo> data = new MenuMainDal().Query(page, pageSize);
             return data;
@@ -90,9 +93,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<menumaininfo> QueryMenuObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<menumaininfo> QueryMenuObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new MenuMainDal().QueryDBobj("menumaininfo", key, val, page, pageSize);
             return data;
@@ -102,9 +105,9 @@ namespace BLL
         /// </summary>
         /// <param name="accountnumber">账号</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<menumaininfo> QueryMenuExp(menumaininfo menu, int page = 1, int pageSize = 10000)
+        public List<menumaininfo> QueryMenuExp(menumaininfo menu, int page = 1, int pageSize = 1000000)
         {
             Expressionable<menumaininfo> exp = new Expressionable<menumaininfo>();
             if (menu.menumainid != 0) exp.And(o => o.menumainid == menu.menumainid);
@@ -121,9 +124,9 @@ namespace BLL
         /// </summary>
         /// <param name="menu">menu</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<menumaininfo> QueryMenuExpFuzzy(menumaininfo menu, int page = 1, int pageSize = 10000)
+        public List<menumaininfo> QueryMenuExpFuzzy(menumaininfo menu, int page = 1, int pageSize = 1000000)
         {
             Expressionable<menumaininfo> exp = new Expressionable<menumaininfo>();
             if (menu.menumainid != 0) exp.And(o => o.menumainid == menu.menumainid);
@@ -142,9 +145,9 @@ namespace BLL
         /// </summary>
         /// <param name="menu">menu</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<menumaininfo> QueryMenuExpList(List<int> idList, int page = 1, int pageSize = 10000)
+        public List<menumaininfo> QueryMenuExpList(List<int> idList, int page = 1, int pageSize = 1000000)
         {
             Expressionable<menumaininfo> exp = new Expressionable<menumaininfo>();
 

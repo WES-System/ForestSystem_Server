@@ -48,5 +48,20 @@ namespace Model
         [SugarColumn(ColumnName = "usercallcode", IsNullable = true)]
         public string usercallcode { get; set; }
 
+        /// <summary>
+        /// 是否有料框
+        /// 1:有
+        /// 2:无
+        /// 0:忽略
+        /// </summary>
+        public int status { get; set; }
+
+        /// <summary>
+        /// 是否有任务占用
+        /// 1:有
+        /// 2:无
+        /// 0:忽略
+        /// </summary>
+        public int occupy { get; set; }
     }
 }

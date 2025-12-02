@@ -1,0 +1,213 @@
+﻿<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <fieldset class="table-search-fieldset">
+            <legend>RCS任务重发</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">robottaskcode</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="robottaskcode" id="robottaskcode" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">ittaskcode</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="ittaskcode" id="ittaskcode" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">ittasktype</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="ittasktype" id="ittasktype" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">startpoint</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="startpoint" id="startpoint" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">endpoint</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="endpoint" id="endpoint" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">carriertype</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="carriertype" id="carriertype" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <label class="layui-form-label">carriercode</label>
+                            <div class="layui-input-inline">
+                                <input type="text" name="carriercode" id="carriercode" autocomplete="off" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            <button type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+        <script type="text/html" id="toolbarDemo">
+            <div class="layui-btn-container">
+                <button class="layui-btn layui-btn-normal layui-btn-sm data-add-btn" lay-event="add"> 添加 </button>
+                <button class="layui-btn layui-btn-sm layui-btn-danger data-delete-btn" lay-event="delete"> 删除 </button>
+                <button class="layui-btn layui-btn-sm layui-btn-warm" lay-event="import"> 导入Excel文档 </button>
+            </div>
+        </script>
+        <table class="layui-hide" id="currentTableId" lay-filter="currentTableFilter"></table>
+        <script type="text/html" id="currentTableBar">
+            <a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">任务重发</a>
+            @*<a class="layui-btn layui-btn-xs layui-btn-danger data-count-delete" lay-event="delete">删除</a>*@
+        </script>
+    </div>
+</div>
+<script>layui.use(['form', 'table'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            table = layui.table;
+        table.render({
+            elem: '#currentTableId',
+            url: '/Manual/ResendTaskFunc',
+            toolbar: '#toolbarDemo',
+            defaultToolbar: ['filter', 'exports', 'print', {
+                title: '提示',
+                layEvent: 'LAYTABLE_TIPS',
+                icon: 'layui-icon-tips'
+            }],
+            cols: [[
+                { type: "checkbox", minWidth: 50 },
+                { field: 'id', minWidth: 80, title: 'id', align: "center", sort: true },
+                { field: 'robottaskcode', minWidth: 80, title: 'robottaskcode', align: "center", sort: true },
+                { field: 'ittaskcode', minWidth: 80, title: 'ittaskcode', align: "center", sort: true },
+                { field: 'ittasktype', minWidth: 80, title: 'ittasktype', align: "center" },
+                { field: 'tasktype', minWidth: 80, title: 'tasktype', align: "center" },
+                { field: 'startpoint', minWidth: 80, title: 'startpoint', align: "center" },
+                { field: 'endpoint', minWidth: 80, title: 'endpoint', align: "center" },
+                { field: 'isreturn', minWidth: 80, title: 'isreturn', align: "center" },
+                { field: 'taskstatus', minWidth: 80, title: 'taskstatus', align: "center" },
+                { field: 'isdone', minWidth: 80, title: 'isdone', align: "center" },
+                { field: 'carriertype', minWidth: 80, title: 'carriertype', align: "center" },
+                { field: 'carriercode', minWidth: 80, title: 'carriercode', align: "center" },
+                { field: 'starttime', minWidth: 80, title: 'starttime', align: "center" },
+                { title: '操作', minWidth: 80, toolbar: '#currentTableBar', align: "center" }
+            ]],
+            parseData: function (res) {
+                console.log(res);
+                if (res.code == 401) {
+                    alert("登录已过期，请重新登录"); window.location.href = "/User/Login";
+                }
+                else {
+                    return res;
+                }
+            },
+            limits: [10, 15, 20, 25, 50, 100],
+            limit: 15,
+            page: true,
+            skin: 'line'
+        });
+        // 监听搜索操作
+        form.on('submit(data-search-btn)', function (data) {
+            var result = JSON.stringify(data.field);
+            //layer.alert(result, {
+            //    title: '最终的搜索信息'
+            //});
+            //执行搜索重载
+            table.reload('currentTableId', {
+                page: {
+                    curr: 1
+                }
+                , where: {
+                    "robottaskcode": data.field.robottaskcode,
+                    "ittaskcode": data.field.ittaskcode,
+                    "ittasktype": data.field.ittasktype,
+                    "startpoint": data.field.startpoint,
+                    "endpoint": data.field.endpoint,
+                    "carriertype": data.field.carriertype,
+                    "carriercode": data.field.carriercode
+                }
+            }, 'data');
+
+            return false;
+        });
+        /**
+         * toolbar监听事件
+         */
+        table.on('toolbar(currentTableFilter)', function (obj) {
+            var data = obj.data; //获得当前行数据
+            if (obj.event === 'add') {  // 监听添加操作
+            } else if (obj.event === 'delete') {  // 监听删除操作
+            } else if (obj.event === 'import') {  // 监听导入操作
+                var checkStatus = table.checkStatus('currentTableId')
+                    , data = checkStatus.data;
+                var data_list = [];
+                data.forEach(function (e) {
+                    var a = {};
+                    a.LabelId = e.LabelId;
+                    data_list.push(a);
+                })
+
+            }
+        });
+        //监听表格复选框选择
+        table.on('checkbox(currentTableFilter)', function (obj) {
+            console.log(obj)
+        });
+        table.on('tool(currentTableFilter)', function (obj) {
+            var data = obj.data; //获得当前行数据
+            var id = data.id;
+            console.log(obj);
+            console.log(data);
+            if (obj.event === 'edit') {
+                $.ajax({
+                    url: '/Manual/ManualResendTask',
+                    type: 'post',
+                    async: true,
+                    data: { 'id': data.id },
+                    success: function (res) {
+                        if (res.code == 200) {
+                            layer.msg(res.msg, { icon: 1, time: 500 });
+                            setTimeout(function () {
+                                location.reload();
+                            }, 800);
+                        }
+                        else {
+                            layer.msg("任务重发失败", { icon: 5 });
+                        }
+                    }
+                });
+                return false;
+            } else if (obj.event === 'delete') {
+                layer.confirm('真的删除行么', function (index) {
+                    obj.del();
+                    $.ajax({
+                        url: '/C/CLabelDelete',
+                        type: 'get',
+                        data: { 'id': data.LabelId },//向服务端发送删除的id
+                        success: function (res) {
+                            if (res.code == 200) {
+                                obj.del(); //删除对应行（tr）的DOM结构，并更新缓存
+                                layer.close(index);
+                                console.log(index);
+                                layer.msg("删除成功", { icon: 1 });
+                            }
+                            else {
+                                layer.msg("删除失败", { icon: 5 });
+                            }
+                        }
+                    });
+                    layer.close(index);
+                });
+            }
+        });
+    });</script>

@@ -1,0 +1,165 @@
+﻿
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<div class="layuimini-container">
+
+    <div class="layuimini-main" style="width: auto;height:1200px">
+        <form class="layui-form layui-form-pane" action="" lay-filter="example">
+            <div style="float:left; width:50%; padding: 10px 10px 10px 10px">
+                <fieldset class="layui-elem-field layui-field-title">
+                    <legend>CTU初始化</legend>
+                </fieldset>
+                <fieldset class="table-search-fieldset">
+                    <legend>手动初始化CTU任务背4空框</legend>
+                    <div style="margin: 0px 10px 10px 10px">
+                        <div class="layui-form-item">
+                            <label class="layui-form-label  required">CTU编号</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="cturobotcode_init" lay-verify="required" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label  required">CTU任务模板</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="tasktype_init" lay-verify="required" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label required">空框起始位置</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="locationcodes_init" lay-verify="required" lay-reqtext="空框起始位置" class="layui-input" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="layui-btn-group" style="float: right">
+                            <button type="button" class="layui-btn layui-btn-sm" id="taskInit" onclick="TaskInit()">任务启动</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </form>
+        <form class="layui-form layui-form-pane" action="" lay-filter="example">
+            <div style="float:left; width:50%; padding: 10px 10px 10px 10px">
+                <fieldset class="layui-elem-field layui-field-title">
+                    <legend>CTU反初始化</legend>
+                </fieldset>
+                <fieldset class="table-search-fieldset">
+                    <legend>CTU空框任务销毁</legend>
+                    <div style="margin: 0px 10px 10px 10px">
+                        <div class="layui-form-item">
+                            <label class="layui-form-label  required">CTU编号</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="cturobotcode_uninit" lay-verify="required" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label  required">CTU任务模板</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="tasktype_uninit" lay-verify="required" class="layui-input">
+                            </div>
+                        </div>
+                        <div class="layui-form-item">
+                            <label class="layui-form-label required">空框终止位置</label>
+                            <div class="layui-input-block">
+                                <input type="text" id="locationcodes_uninit" lay-verify="required" lay-reqtext="空框终止位置" class="layui-input" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="layui-btn-group" style="float: right ">
+                            <button type="button" class="layui-btn layui-btn-sm layui-btn-danger" id="taskUnInit" onclick="TaskUnInit()">任务终止</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </form>
+    </div>
+
+</div>
+<script>
+    //CTU任务初始化启动，创建4个背空框任务
+    function TaskInit() {
+        var aa = {};
+        aa.cturobotcode = $("#cturobotcode_init").val();
+        aa.tasktype = $("#tasktype_init").val();
+        aa.locationcodes = $("#locationcodes_init").val();
+
+        console.log("CTU任务初始化参数 JSON.stringify(aa) =" + JSON.stringify(aa));
+        if (aa.cturobotcode === "") {
+            layer.msg("CTU初始化，CTU编号不能为空", { icon: 5, time: 3000 });
+        }
+        else if (aa.tasktype != "FACTU31") {
+            layer.msg("背负空框任务模板错误，请输入 CTU22", { icon: 5, time: 3000 });
+        }
+        else if (aa.locationcodes === "") {
+            layer.msg("CTU初始化，空框起点未指定", { icon: 5, time: 3000 });
+        }
+        else {
+            $.ajax({
+                type: "post",
+                async: true,
+                url: "/RobotDispatch/CTUStartTask",
+                data: { 'data': JSON.stringify(aa) },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 500 });
+                    }
+                    else if (result.code == 111) {
+                        layer.msg(result.msg, { icon: 7, time: 3000 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                        window.location = '/Home/Error';
+                    });
+                }
+            });
+        }
+    }
+    //CTU任务初始化任务结束，继续4个空框任务，指定终点。完成任务后即可关机
+    function TaskUnInit() {
+        var aa = {};
+        aa.cturobotcode = $("#cturobotcode_uninit").val();
+        aa.tasktype = $("#tasktype_uninit").val();
+        aa.locationcodes = $("#locationcodes_uninit").val();
+
+        console.log("CTU任务反初始化参数 JSON.stringify(aa) =" + JSON.stringify(aa));
+        if (aa.cturobotcode === "") {
+            layer.msg("CTU初始化，CTU编号不能为空", { icon: 5, time: 3000 });
+        }
+        else if (aa.locationcodes === "") {
+            layer.msg("CTU初始化，空框起点未指定", { icon: 5, time: 3000 });
+        }
+        else {
+            $.ajax({
+                type: "post",
+                async: true,
+                url: "/RobotDispatch/CTUEndTask",
+                data: { 'data': JSON.stringify(aa) },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 500 });
+                    }
+                    else if (result.code == 111) {
+                        layer.msg(result.msg, { icon: 7, time: 3000 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 }, function () {
+                        window.location = '/Home/Error';
+                    });
+                }
+            });
+        }
+    }
+</script>
+
+
+
+
+

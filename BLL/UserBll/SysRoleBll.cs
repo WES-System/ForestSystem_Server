@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
+    /// <summary>
+    /// 角色 BLL
+    /// </summary>
     public class SysRoleBll
     {
         #region 增
@@ -77,9 +80,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrole> QueryRole(int page = 1, int pageSize = 10000)
+        public List<sysrole> QueryRole(int page = 1, int pageSize = 1000000)
         {
             List<sysrole> data = new SysRoleDal().Query(page, pageSize);
             return data;
@@ -90,9 +93,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrole> QueryRoleObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<sysrole> QueryRoleObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new SysRoleDal().QueryDBobj("sysrole", key, val, page, pageSize);
             return data;
@@ -102,9 +105,9 @@ namespace BLL
         /// </summary>
         /// <param name="rolename">角色名称</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrole> QueryRoleExp(sysrole role, int page = 1, int pageSize = 10000)
+        public List<sysrole> QueryRoleExp(sysrole role, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysrole> exp = new Expressionable<sysrole>();
             if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename == role.rolename);
@@ -117,9 +120,9 @@ namespace BLL
         /// </summary>
         /// <param name="role">role</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrole> QueryRoleExpFuzzy(sysrole role, int page = 1, int pageSize = 10000)
+        public List<sysrole> QueryRoleExpFuzzy(sysrole role, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysrole> exp = new Expressionable<sysrole>();
             if (role.roleid != 0) exp.And(o => o.roleid == role.roleid);

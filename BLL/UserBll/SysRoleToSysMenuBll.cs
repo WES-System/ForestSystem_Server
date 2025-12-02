@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
+    /// <summary>
+    /// 角色-菜单 BLL
+    /// </summary>
     public class SysRoleToSysMenuBll
     {
         #region 增
@@ -77,9 +80,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrolesysmenu> QueryRoleToMenu(int page = 1, int pageSize = 10000)
+        public List<sysrolesysmenu> QueryRoleToMenu(int page = 1, int pageSize = 1000000)
         {
             List<sysrolesysmenu> data = new SysRoleToSysMenuDal().Query(page, pageSize);
             return data;
@@ -90,9 +93,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrolesysmenu> QueryRoleToMenuObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<sysrolesysmenu> QueryRoleToMenuObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new SysRoleToSysMenuDal().QueryDBobj("sysrolesysmenu", key, val, page, pageSize);
             return data;
@@ -103,9 +106,9 @@ namespace BLL
         /// <param name="roleid">角色id</param>
         /// <param name="menuid">菜单id</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysrolesysmenu> QueryRoleToMenuExp(int roleid,int menuid, int page = 1, int pageSize = 10000)
+        public List<sysrolesysmenu> QueryRoleToMenuExp(int roleid,int menuid, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysrolesysmenu> exp = new Expressionable<sysrolesysmenu>();
             if (roleid != 0) exp.And(o => o.roleid == roleid);

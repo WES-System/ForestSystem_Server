@@ -9,9 +9,9 @@ namespace BLL
 {
 	public class HTTPClientBll
 	{
-		public string HttpSend(string url, string json)
+		public async Task<string> HttpSend(string url, string json, string token = "", string wimes = "")
 		{
-			return new HttpClientAsync().SendAsync(url, json).Result;
+			return await HttpClientAsync.Instance.SendAsync(url, json, token, wimes);
 		}
 	}
 }

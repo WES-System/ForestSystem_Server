@@ -1,0 +1,260 @@
+﻿<div class="layuimini-container">
+    <div class="layuimini-main">
+
+        <fieldset class="table-search-fieldset">
+            <legend>补救信息</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">boxs</label>
+                            <div class="layui-input-inline" style="background-color: red;">
+                                <input type="text" name="usn" id="1" autofocus onblur="Focusd()" autocomplete="off" class="layui-input" onkeydown="cursor(this);">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            @*<button id="btn_submit" type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索</button>
+                                <button id="btn_show" type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search1-btn"><i class="layui-icon"></i> 显示</button>*@
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+        <div class="layui-form layuimini-form" id="context" style="position: absolute; top: 140px; left: 17px;">
+        </div>
+    </div>
+</div>
+
+<script>
+    function Focusd() {
+        //document.getElementById('1').focus();
+    }
+    Focusd();
+    function focusNextInput(thisInput) {
+        var inputs = document.getElementsByTagName("input");
+
+        console.log("thisInput:" + thisInput);
+        console.log("thisInput.value:" + thisInput.value);
+        if (thisInput.value == "TOK") {
+            inputs[0].focus();
+            console.log("inputs[0].name:" + inputs[0].name);
+            upload(inputs);
+        }
+        else {
+            // 如果是最后一个，则焦点回到第一个
+            for (var i = 0; i < inputs.length; i++) {
+                if (i == (inputs.length - 1)) {
+                    upload(inputs);
+                    break;
+                } else if (thisInput == inputs[i]) {
+                    //upload();
+                    // 聚焦到该输入框，确保光标可见
+                    inputs[i + 1].focus(); break;
+                }
+            }
+        }
+    }
+    function cursor(obj) {
+        if (event.keyCode == 13) {
+            focusNextInput(obj);
+        }
+    }
+    async function upload(inputs) {
+        const is = document.querySelectorAll('input'); // 获取所有input元素
+
+        let rackcell = ""; let usercallcode = ""; let boxcell = "";
+        is.forEach(input => {
+            if (input.name === "usn") {
+                usn = input.value;
+            }
+        });
+
+        try {
+            const res = await $.ajax({
+                url: '/Manual/aaa',
+                type: 'post',
+                data: { 'boxstr': usn },
+            });
+
+            if (res.code == 200) {
+                layer.msg(res.msg, { icon: 1, time: 500 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs[0].focus();
+            } else {
+                layer.msg(res.msg, { icon: 5 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs[0].focus();
+                thisInput.value = "";
+            }
+        } catch (error) {
+            console.log('Error during AJAX request:', error);
+            return false;
+        }
+    }
+</script>
+
+<script>
+    layui.use(['form', 'table'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            table = layui.table;
+        // 监听搜索操作
+        form.on('submit(data-search-btn)', function (data) {
+            var result = JSON.stringify(data.field);
+            console.log("查看SN：" + data.field.SN);
+
+            $.ajax({
+                type: "post",
+                async: false,
+                url: "/C/CshowFunc",
+                data: { "SN": data.field.SN },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+
+                    if (result.code == 200) {
+                        //加载解析数据
+                        console.log("result.data: " + result.data);
+                        var m = result.data;
+                        $("#context").html("");
+                        var html = '';
+                        for (var i = 0; i < m.panel.length; i++) {
+                            html += ' <div class="layui-form-item">';
+                            html += '<img id="bg" src="' + m.panel[i].Resource + '" width="' + m.panel[i].PanelWidth + '" height="' + m.panel[i].PanelHeight + '" alt="箱子料号:' + m.panel[i].PanelCode + '" style="position: absolute; top: 0; left: 0;" />';
+                            html += '<div style="position: absolute;top: 0;left: 0;">';
+                            console.log("m.dict_w_h: " + m.dict_w_h);
+                            console.log("Object.keys(m.dict_w_h).length: " + Object.keys(m.dict_w_h).length);
+                            Object.keys(m.dict_w_h).forEach(function (e) {
+                                if (m.dict_w_h[e].length != 0) {
+                                    var th = m.dict_w_h[e];
+                                    html += '    <div style="position:absolute;top:' + th[0] + '; left:' + th[1] + '; width:' + th[2] + '; height:' + th[3] + '; ">';
+                                    html += '        <div style="position:absolute;bottom:0;">';
+                                    html += '            <div class="classTest">';
+                                    html += '<style>.classTest{ ' + th[4] + ' }</style>';
+                                    for (var d = 0; d < m.label.length; d++) {
+                                        var c = m.label[d];
+                                        c.forEach(function (e) {
+                                            if (e.AreaName == th[5]) {
+                                                //html += '<img src="' + e.Resource + '" width="' + e.LabelWidth + '" height="' + e.LabelHeight + '" alt="标签id：' + e.LabelId + '" style="margin-right:4px; margin-top:4px; border:5px; color:red;" id="' + e.LabelCode + '"/>';
+                                                html += '<img src="' + e.Resource + '" width="' + e.LabelWidth + '" height="' + e.LabelHeight + '" alt="标签id：' + e.LabelId + '" style="margin-right:8px; margin-top:8px; " id="' + e.LabelCode + '"/>';
+                                                html += '<style>.classTest img{ align-self:flex-start; }</style>';
+                                                //html += '<img src="' + e.Resource + '" width="' + e.LabelWidth + '" height="' + e.LabelHeight + '" alt="标签id：' + e.LabelId + '" style="border:5px; color:red;" id="' + e.LabelCode + '"/>';    justify-content: end;
+                                            }
+                                        });
+                                    }
+                                    html += '             </div>';
+                                    html += '         </div>';
+                                    html += '    </div>';
+                                }
+                            });
+                            html += '</div>';
+                            html += ' </div>';
+
+                            $("#context").append(html);
+                        }
+                        document.getElementById("SNshow").innerText = m.SNshow;
+
+                        console.log("延迟前");
+                        setTimeout(Position_a(), 500);
+                        console.log("延迟后");
+                    }
+                    else {
+                        layer.msg('机台SN: ' + data.field.SN + ' 没有数据<br>请等待下一个机台', {
+                            time: 1500, //1.5s后自动关闭
+                        });
+                    }
+                }
+            });
+            return false;
+
+        });
+
+        // 监听显示操作
+        form.on('submit(data-search1-btn)', function (data) {
+            var result = JSON.stringify(data.field);
+            // 获取所有img标签
+            var imgTags = document.getElementsByTagName('img');
+
+            var data_list = [];
+            // 遍历所有img标签
+            for (var i = 0; i < imgTags.length; i++) {
+                var img = imgTags[i];
+                // 获取img标签的位置和尺寸
+                var rect = img.getBoundingClientRect();
+                var x = rect.left;
+                var y = rect.top;
+                var width = rect.width;
+                var height = rect.height;
+
+                console.log("code: " + img.id + ", " + "left: " + x + ", top: " + y + ", width: " + width + ", height: " + height);
+
+                var a = {};
+                a.code = img.id;
+                a.left = x;
+                a.top = y;
+                a.width = width;
+                a.height = height;
+                data_list.push(a);
+            }
+            $.ajax({
+                url: '/C/CshowPosition',
+                type: 'get',
+                data: { 'positionlist': JSON.stringify(data_list) },
+                success: function (res) {
+                    if (res.code == 200) {
+                        layer.msg("数据上传成功", { icon: 1, time: 500 });
+                    }
+                    else {
+                        layer.msg("数据上传失败", { icon: 5 });
+                    }
+                }
+            });
+            return false;
+        });
+    });
+</script>
+<script>
+    function Position_a() {
+        // 获取所有img标签
+        var imgTags = document.getElementsByTagName('img');
+
+        var data_list = [];
+        // 遍历所有img标签
+        for (var i = 0; i < imgTags.length; i++) {
+            var img = imgTags[i];
+            // 获取img标签的位置和尺寸
+            var rect = img.getBoundingClientRect();
+            var x = rect.left;
+            var y = rect.top;
+            var width = rect.width;
+            var height = rect.height;
+
+            console.log("code: " + img.id + ", " + "left: " + x + ", top: " + y + ", width: " + width + ", height: " + height);
+
+            var a = {};
+            a.code = img.id;
+            a.left = x;
+            a.top = y;
+            a.width = width;
+            a.height = height;
+            data_list.push(a);
+        }
+        $.ajax({
+            url: '/C/CshowPosition',
+            type: 'get',
+            data: { 'positionlist': JSON.stringify(data_list) },
+            success: function (res) {
+                if (res.code == 200) {
+                    //layer.msg("数据上传成功", { icon: 1, time: 500 });
+                }
+                else {
+                    layer.msg("数据上传失败", { icon: 5 });
+                }
+            }
+        });
+    }
+</script>

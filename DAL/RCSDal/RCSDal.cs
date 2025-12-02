@@ -55,7 +55,7 @@ namespace DAL
 
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "请求访问的url为", stacktrace = Url, thentime = DateTime.Now.ToString() });
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "请求生成任务的参数为", stacktrace = data, thentime = DateTime.Now.ToString() });
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "HTTP访问结果为", stacktrace = res, thentime = DateTime.Now.ToString() });
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
@@ -66,7 +66,6 @@ namespace DAL
             }
             catch (Exception e)
             {
-                new ExceptionDal().Insert(new exceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString() });
                 throw e;
             }
         }
@@ -98,7 +97,7 @@ namespace DAL
 
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "请求访问的url为", stacktrace = Url, thentime = DateTime.Now.ToString() });
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "请求继续任务的参数为", stacktrace = data, thentime = DateTime.Now.ToString() });
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
                 //new ExceptionDal().Insert(new exceptionrecord { excmessage = "HTTP访问结果为", stacktrace = res, thentime = DateTime.Now.ToString() });
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
@@ -142,7 +141,7 @@ namespace DAL
                 string data = JsonConvert.SerializeObject(body);
                 LogManager.GetLogger("Forest").Info($"请求取消任务的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
                 AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
@@ -177,7 +176,7 @@ namespace DAL
                 string data = JsonConvert.SerializeObject(body);
                 LogManager.GetLogger("Forest").Info($"请求设定任务优先级的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
                 AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
@@ -214,7 +213,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求货架与位置绑定解绑的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
                 AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
@@ -249,7 +248,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求货架与物料绑定解绑的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -283,7 +282,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求位置禁用与启用的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -318,7 +317,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求地图位置信息同步的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -356,7 +355,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询货架储位与物料批次关系的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -387,7 +386,7 @@ namespace DAL
 
             LogManager.GetLogger("Forest").Info($"请求仓位禁用与启用的参数为：{data}");
 
-            var res = await new HttpClientAsync().SendAsync(Url, data);
+            var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
             LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -422,7 +421,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求容器与仓位绑定与解绑的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -456,7 +455,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询任务状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -490,7 +489,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -524,7 +523,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -557,7 +556,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -595,7 +594,7 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 
@@ -631,7 +630,235 @@ namespace DAL
 
                 LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
 
-                var res = await new HttpClientAsync().SendAsync(Url, data);
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
+
+                LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
+
+                AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        /// <summary>
+        /// RCS4.2 新生成任务
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> Submit(AGVRequestEntity request)
+        {
+            try
+            {
+                string Url = URL + REST + "/task/submit";
+                //创建应答接收管理
+                Dictionary<string, object> body = new Dictionary<string, object>();
+                body["reqCode"] = request.reqCode;
+                body["reqTime"] = request.reqTime;
+                body["clientCode"] = request.clientCode;
+                body["tokenCode"] = request.tokenCode;
+                body["taskTyp"] = request.taskTyp;
+                body["ctnrTyp"] = request.ctnrTyp;
+                body["ctnrCode"] = request.ctnrCode;
+                body["ctnrNum"] = request.ctnrNum;
+                body["taskMode"] = request.taskMode;
+                body["wbCode"] = request.wbCode;
+                body["positionCodePath"] = request.positionCodePath;
+                body["userCallCodePath"] = request.userCallCodePath;
+                body["podCode"] = request.podCode;
+                body["podDir"] = request.podDir;
+                body["podTyp"] = request.podTyp;
+                body["materialLot"] = request.materialLot;
+                body["priority"] = request.priority;
+                body["taskCode"] = request.taskCode;
+                body["agvCode"] = request.agvCode;
+                body["groupId"] = request.groupId;
+                body["agvTyp"] = request.agvTyp;
+                body["positionSelStrategy"] = request.positionSelStrategy;
+
+                body["robotCode"] = request.robotCode;
+                body["robotType"] = request.robotType;
+                body["taskType"] = request.taskType;
+                body["targetRoute"] = request.targetRoute;
+                body["extra"] = request.extra;
+                body["robotTaskCode"] = request.robotTaskCode;
+
+                string data = JsonConvert.SerializeObject(body);
+                //string data = JsonConvert.SerializeObject(request);
+                data = data.Replace("@", "");
+                LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
+
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
+
+                LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
+
+                AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        /// <summary>
+        /// 继续执行任务。
+        /// 上层系统平台发送继续调度请求，RCS-2000 获取 AGV 下一个动作，继续执行。
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> Continue(AGVRequestEntity request)
+        {
+            try
+            {
+                string Url = URL + REST + "/task/extend/continue";
+                //创建应答接收管理
+                Dictionary<string, object> body = new Dictionary<string, object>();
+                body["reqCode"] = request.reqCode;              //必填
+                body["reqTime"] = request.reqTime;
+                body["clientCode"] = request.clientCode;
+                body["tokenCode"] = request.tokenCode;
+                body["wbCode"] = request.wbCode;
+                body["podCode"] = request.podCode;
+                body["agvCode"] = request.agvCode;
+                body["taskCode"] = request.taskCode;              //必填
+                body["taskSeq"] = request.taskSeq;
+                body["nextPositionCode"] = request.nextPositionCode;
+
+
+                body["triggerType"] = request.triggerType;
+                body["triggerCode"] = request.triggerCode;
+                body["extra"] = request.extra;
+
+
+                string data = JsonConvert.SerializeObject(body);
+                LogManager.GetLogger("Forest").Info($"请求继续任务的参数为：{data}");
+
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
+
+                LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
+                AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        /// <summary>
+        /// RCS4.2 新取消任务
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> CancelTaskNew(AGVRequestEntity request)
+        {
+            try
+            {
+                string Url = URL + REST + "/task/cancel";
+                //创建应答接收管理
+                Dictionary<string, object> body = new Dictionary<string, object>();
+                body["reqCode"] = request.reqCode;
+                body["reqTime"] = request.reqTime;
+                body["clientCode"] = request.clientCode;
+                body["tokenCode"] = request.tokenCode;
+                body["taskTyp"] = request.taskTyp;
+                body["ctnrTyp"] = request.ctnrTyp;
+                body["ctnrCode"] = request.ctnrCode;
+                body["ctnrNum"] = request.ctnrNum;
+                body["taskMode"] = request.taskMode;
+                body["wbCode"] = request.wbCode;
+                body["positionCodePath"] = request.positionCodePath;
+                body["userCallCodePath"] = request.userCallCodePath;
+                body["podCode"] = request.podCode;
+                body["podDir"] = request.podDir;
+                body["podTyp"] = request.podTyp;
+                body["materialLot"] = request.materialLot;
+                body["priority"] = request.priority;
+                body["taskCode"] = request.taskCode;
+                body["agvCode"] = request.agvCode;
+                body["groupId"] = request.groupId;
+                body["agvTyp"] = request.agvTyp;
+                body["positionSelStrategy"] = request.positionSelStrategy;
+
+                body["robotTaskCode"] = request.robotTaskCode;
+                body["cancelType"] = request.cancelType;
+                body["extra"] = request.extra;
+
+                string data = JsonConvert.SerializeObject(body);
+                //string data = JsonConvert.SerializeObject(request);
+                data = data.Replace("@", "");
+                LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
+
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
+
+                LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
+
+                AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        /// <summary>
+        /// 存储对象与搬运对象绑定
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> BindStorageHandNew(AGVRequestEntity request)
+        {
+            try
+            {
+                string Url = URL + REST + "/site/bind";
+                //创建应答接收管理
+                Dictionary<string, object> body = new Dictionary<string, object>();
+                body["slotCategory"] = request.slotCategory;
+                body["slotCode"] = request.slotCode;
+                body["carrierCategoty"] = request.carrierCategoty;
+                body["carrierCode"] = request.carrierCode;
+                body["invoke"] = request.invoke;
+
+                string data = JsonConvert.SerializeObject(body);
+                data = data.Replace("@", "");
+                LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
+
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
+
+                LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
+
+                AGVResEntity resData = JsonConvert.DeserializeObject<AGVResEntity>(res);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        /// <summary>
+        /// 查询机器人状态
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> QueryRobotNew(AGVRequestEntity request)
+        {
+            try
+            {
+                string Url = URL + REST + "/robot/query";
+                //创建应答接收管理
+                Dictionary<string, object> body = new Dictionary<string, object>();
+                body["singleRobotCode"] = request.singleRobotCode;
+
+                string data = JsonConvert.SerializeObject(body);
+                data = data.Replace("@", "");
+                LogManager.GetLogger("Forest").Info($"请求查询AGV状态的参数为：{data}");
+
+                var res = await HttpClientAsync.Instance.SendAsync(Url, data);
 
                 LogManager.GetLogger("Forest").Info($"HTTP访问结果：{res}");
 

@@ -31,6 +31,12 @@ namespace Model
         public string ittaskcode { get; set; }
 
         /// <summary>
+        /// IT任务类型
+        /// </summary>
+        [SugarColumn(ColumnName = "ittasktype", IsNullable = true)]
+        public string ittasktype { get; set; }
+
+        /// <summary>
         /// 任务模板
         /// </summary>
         [SugarColumn(ColumnName = "tasktype", IsNullable = true)]
@@ -69,6 +75,20 @@ namespace Model
         public string isdone { get; set; }
 
         /// <summary>
+        /// 载具类型
+        /// box-rack（料框或者货架）
+        /// </summary>
+        [SugarColumn(ColumnName = "carriertype", IsNullable = true)]
+        public string carriertype { get; set; }
+
+        /// <summary>
+        /// 载具编号
+        /// （料框编号或者货架编号）
+        /// </summary>
+        [SugarColumn(ColumnName = "carriercode", IsNullable = true)]
+        public string carriercode { get; set; }
+
+        /// <summary>
         /// 开始时间
         /// </summary>
         [SugarColumn(ColumnName = "starttime", IsNullable = true)]
@@ -79,5 +99,12 @@ namespace Model
         /// </summary>
         [SugarColumn(ColumnName = "endtime", IsNullable = true)]
         public DateTime endtime { get; set; }
+        
+        /// <summary>
+        /// 扩展信息
+        /// </summary>
+        [SugarColumn(ColumnName = "extra", Length = 9999999, IsNullable = true)]
+        public string extra { get; set; }
+
     }
 }

@@ -74,7 +74,7 @@ namespace DAL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateDBobj(Dictionary<string, object> data, string tableName, string key, string val)
+        public void UpdateDBobj(Dictionary<string, object> data, string tableName, string key, object val)
         {
             DataBase.UpdataDB(data, tableName, key, val);
         }
@@ -86,6 +86,11 @@ namespace DAL
         public List<plantime> Query()
         {
             List<plantime> data = DataBase.db.Queryable<plantime>().ToList();//有实体查询
+            return data;
+        }
+        public long QueryCount()
+        {
+            long data = DataBase.db.Queryable<plantime>().Count();//有实体查询
             return data;
         }
 

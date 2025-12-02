@@ -37,11 +37,18 @@ namespace Model
         public string time { get; set; }
 
         /// <summary>
-        /// 是否可用
+        /// 是否可用 [指是否可被选中做其他事情]
         /// 在任务中就不可用
         /// </summary>
         [SugarColumn(ColumnName = "isok")]
         public bool isok { get; set; }
+
+        /// <summary>
+        /// 是否可对禁用实行禁用
+        /// 当disable = true,时，禁用其他程序对当前对象的状态修改 (disable=true时，isok不可变动)
+        /// </summary>
+        [SugarColumn(ColumnName = "disable")]
+        public bool disable { get; set; }
 
     }
 }

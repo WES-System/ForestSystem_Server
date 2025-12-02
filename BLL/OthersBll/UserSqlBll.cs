@@ -149,9 +149,9 @@ namespace BLL
         /// 查询整张表
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<userinfo> QueryUser(int page=1,int pageSize=10000)
+        public List<userinfo> QueryUser(int page=1,int pageSize=1000000)
         {
             List<userinfo> uList = new UserSqlDal().Query(page, pageSize);
             return uList;
@@ -162,9 +162,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<userinfo> qq2(string key, object val, int page = 1, int pageSize = 10000)
+        public List<userinfo> qq2(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new UserSqlDal().QueryDBobj("userinfo", key, val, page, pageSize);
             return data;
@@ -174,9 +174,9 @@ namespace BLL
         /// </summary>
         /// <param name="name"></param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<userinfo> QueryObj(string name, int page = 1, int pageSize = 10000)
+        public List<userinfo> QueryObj(string name, int page = 1, int pageSize = 1000000)
         {
             Expressionable<userinfo> exp = new Expressionable<userinfo>();
             if (!string.IsNullOrEmpty(name)) exp.And(o => o.username == name);
@@ -188,9 +188,9 @@ namespace BLL
         /// </summary>
         /// <param name="json">类的json字符串</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<userinfo> QueryExp(string json = "", int page = 1, int pageSize = 10000)
+        public List<userinfo> QueryExp(string json = "", int page = 1, int pageSize = 1000000)
         {
             userinfo uj = JsonConvert.DeserializeObject<userinfo>(json);
             Expressionable<userinfo> exp = new Expressionable<userinfo>();

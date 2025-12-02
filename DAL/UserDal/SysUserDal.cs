@@ -62,9 +62,9 @@ namespace DAL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateDBobj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateDBobj(Dictionary<string, object> data, string tableName, string key, object val)
         {
-            DataBase.UpdataDB(data, tableName, key, val);
+            return DataBase.UpdataDB(data, tableName, key, val);
         }
 
         /// <summary>
@@ -75,9 +75,18 @@ namespace DAL
         /// <returns>返回List<UserInfo></returns>
         public List<sysuser> Query(int page, int pageSize)
         {
-            //List<UserInfo> data = new DataBase().db.Queryable<UserInfo>().ToList();
-            List<sysuser> data = DataBase.db.Queryable<sysuser>().ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysuser> data = dbNew.Queryable<sysuser>().ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -91,10 +100,18 @@ namespace DAL
         /// <returns>返回List</returns>
         public List<sysuser> QueryDBobj(string tableName, string key, object val, int page, int pageSize)
         {
-            //List<object> oList = new DataBase().NewSqlSugarClient().Queryable<object>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToList();
-            //List<UserInfo> data = ListExtensions.ConvertAll<UserInfo>(oList);
-            List<sysuser> data = DataBase.db.Queryable<sysuser>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysuser> data = dbNew.Queryable<sysuser>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -106,8 +123,18 @@ namespace DAL
         /// <returns></returns>
         public List<sysuser> QueryDBobj(Expressionable<sysuser> exp, int page, int pageSize)
         {
-            List<sysuser> data = DataBase.db.Queryable<sysuser>().Where(exp.ToExpression()).ToPageList(page, pageSize);
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    List<sysuser> data = dbNew.Queryable<sysuser>().Where(exp.ToExpression()).ToPageList(page, pageSize);
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
     }
 }

@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace BLL
 {
+    /// <summary>
+    /// 用户 BLL
+    /// </summary>
     public class SysUserBll
     {
 
@@ -37,7 +40,7 @@ namespace BLL
         /// </summary>
         /// <param name="user">登录的对象</param>
         /// <returns></returns>
-        public async Task<string> SignIn(sysuser user)
+        public async Task<(string, string)> SignIn(sysuser user)
         {
             //List<sysuser> users = QueryObj(user.username);
 
@@ -48,43 +51,19 @@ namespace BLL
 
             if (users.Count == 0)
             {
-                return "账号不存在";
+                return ("账号不存在", "");
             }
             else if (users[0].password != user.password)
             {
-                return "密码不正确";
+                return ("密码不正确", "");
             }
             else
             {
-                return users.First().userid.ToString();
+                Dictionary<string, object> dict = new Dictionary<string, object>();
+                dict.Add("ip", user.ip);
+                int i = UpdateUserObj(dict, "sysuser", "accountnumber", user.accountnumber);
+                return (users.First().userid.ToString(), users.First().name.ToString());
             }
-            //switch (users[0].role)
-            //{
-            //    case 0:
-            //        return "0";
-            //    case 1:
-            //        return "1";
-            //    case 2:
-            //        return "2";
-            //    case 3:
-            //        return "3";
-            //    case 4:
-            //        return "4";
-            //    case 5:
-            //        return "5";
-            //    case 6:
-            //        return "6";
-            //    case 7:
-            //        return "7";
-            //    case 8:
-            //        return "8";
-            //    case 9:
-            //        return "9";
-            //    case 10:
-            //        return "10";
-            //    default:
-            //        return "10";
-            //}
         }
 
         #region 增
@@ -152,9 +131,9 @@ namespace BLL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateUserObj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateUserObj(Dictionary<string, object> data, string tableName, string key, object val)
         {
-            new SysUserDal().UpdateDBobj(data, tableName, key, val);
+            return new SysUserDal().UpdateDBobj(data, tableName, key, val);
         }
         #endregion
 
@@ -163,9 +142,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysuser> QueryUser(int page = 1, int pageSize = 10000)
+        public List<sysuser> QueryUser(int page = 1, int pageSize = 1000000)
         {
             List<sysuser> data = new SysUserDal().Query(page, pageSize);
             return data;
@@ -176,9 +155,9 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysuser> QueryUserObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<sysuser> QueryUserObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new SysUserDal().QueryDBobj("sysuser", key, val, page, pageSize);
             return data;
@@ -188,12 +167,18 @@ namespace BLL
         /// </summary>
         /// <param name="accountnumber">账号</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysuser> QueryUserExp(string accountnumber, int page = 1, int pageSize = 10000)
+        public List<sysuser> QueryUserExp(sysuser user, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysuser> exp = new Expressionable<sysuser>();
-            if (!string.IsNullOrEmpty(accountnumber)) exp.And(o => o.accountnumber == accountnumber);
+            if (user.userid != 0) exp.And(o => o.userid == user.userid);
+            if (!string.IsNullOrEmpty(user.accountnumber)) exp.And(o => o.accountnumber == user.accountnumber);
+            if (!string.IsNullOrEmpty(user.name)) exp.And(o => o.name == user.name);
+            if (!string.IsNullOrEmpty(user.password)) exp.And(o => o.password == user.password);
+            if (!string.IsNullOrEmpty(user.ip)) exp.And(o => o.ip == user.ip);
+            if (!string.IsNullOrEmpty(user.emailaddress)) exp.And(o => o.emailaddress == user.emailaddress);
+            if (!string.IsNullOrEmpty(user.department)) exp.And(o => o.department == user.department);
             var data = new SysUserDal().QueryDBobj(exp, page, pageSize);
             return data;
         }
@@ -202,9 +187,9 @@ namespace BLL
         /// </summary>
         /// <param name="user">user</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<sysuser> QueryUserExpFuzzy(sysuser user, int page = 1, int pageSize = 10000)
+        public List<sysuser> QueryUserExpFuzzy(sysuser user, int page = 1, int pageSize = 1000000)
         {
             Expressionable<sysuser> exp = new Expressionable<sysuser>();
             if (user.userid != 0) exp.And(o => o.userid == user.userid);

@@ -16,17 +16,17 @@ namespace BLL
         /// 单次增加
         /// </summary>
         /// <param name="data"></param>
-        public void AddBoxCellUsn(boxcellusn data)
+        public async Task<int> AddBoxCellUsn(boxcellusn data)
         {
-            new BoxCellUsnSqlDal().Insert(data);
+           return await new BoxCellUsnSqlDal().Insert(data);
         }
         /// <summary>
         /// 批量增加
         /// </summary>
         /// <param name="data"></param>
-        public int AddBoxCellUsnList(List<boxcellusn> data)
+        public async Task<int> AddBoxCellUsnList(List<boxcellusn> data)
         {
-            return new BoxCellUsnSqlDal().InsertList(data);
+            return await new BoxCellUsnSqlDal().InsertList(data);
         }
         #endregion
 
@@ -35,17 +35,17 @@ namespace BLL
         /// 主键删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteBoxCellUsn(boxcellusn data)
+        public int DeleteBoxCellUsn(boxcellusn data)
         {
-            new BoxCellUsnSqlDal().Delete(data);
+            return new BoxCellUsnSqlDal().Delete(data);
         }
         /// <summary>
         /// 批量删除
         /// </summary>
         /// <param name="data"></param>
-        public void DeleteBoxCellUsnList(List<boxcellusn> data)
+        public int DeleteBoxCellUsnList(List<boxcellusn> data)
         {
-            new BoxCellUsnSqlDal().DeleteList(data);
+            return new BoxCellUsnSqlDal().DeleteList(data);
         }
         #endregion
 
@@ -54,9 +54,13 @@ namespace BLL
         /// 主键修改
         /// </summary>
         /// <param name="data"></param>
-        public void UpdateBoxCellUsn(boxcellusn data)
+        public int UpdateBoxCellUsn(boxcellusn data)
         {
-            new BoxCellUsnSqlDal().Update(data);
+            return new BoxCellUsnSqlDal().Update(data);
+        }
+        public int UpdateBoxCellUsnList(List<boxcellusn> data)
+        {
+            return new BoxCellUsnSqlDal().UpdateList(data);
         }
 
         /// <summary>
@@ -66,9 +70,9 @@ namespace BLL
         /// <param name="tableName">指定表名</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
-        public void UpdateBoxCellUsnObj(Dictionary<string, object> data, string tableName, string key, object val)
+        public int UpdateBoxCellUsnObj(Dictionary<string, object> data, string key, object val)
         {
-            new BoxCellUsnSqlDal().UpdateDBobj(data, tableName, key, val);
+            return new BoxCellUsnSqlDal().UpdateDBobj(data, "boxcellusn", key, val);
         }
         #endregion
 
@@ -77,9 +81,9 @@ namespace BLL
         /// 查询所有数据
         /// </summary>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<boxcellusn> QueryBoxCellUsn(int page = 1, int pageSize = 10000)
+        public List<boxcellusn> QueryBoxCellUsn(int page = 1, int pageSize = 1000000)
         {
             List<boxcellusn> data = new BoxCellUsnSqlDal().Query(page, pageSize);
             return data;
@@ -90,45 +94,101 @@ namespace BLL
         /// <param name="key">指定字段</param>
         /// <param name="val">指定数据</param>
         /// <param name="page">当前页码，默认为1</param>
-        /// <param name="pageSize">每页显示条数，默认为10000</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
         /// <returns></returns>
-        public List<boxcellusn> QueryBoxCellUsnObj(string key, object val, int page = 1, int pageSize = 10000)
+        public List<boxcellusn> QueryBoxCellUsnObj(string key, object val, int page = 1, int pageSize = 1000000)
         {
             var data = new BoxCellUsnSqlDal().QueryDBobj("boxcellusn", key, val, page, pageSize);
             return data;
         }
-        ///// <summary>
-        ///// 精准多条件查询
-        ///// </summary>
-        ///// <param name="rolename">角色名称</param>
-        ///// <param name="page">当前页码，默认为1</param>
-        ///// <param name="pageSize">每页显示条数，默认为10000</param>
-        ///// <returns></returns>
-        //public List<boxcellusn> QueryRoleExp(boxcellusn role, int page = 1, int pageSize = 10000)
-        //{
-        //    Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
-        //    if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename == role.rolename);
-        //    if (!string.IsNullOrEmpty(role.rolestatus)) exp.And(o => o.rolestatus == role.rolestatus);
-        //    var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize);
-        //    return data;
-        //}
-        ///// <summary>
-        ///// 模糊多条件查询
-        ///// </summary>
-        ///// <param name="role">role</param>
-        ///// <param name="page">当前页码，默认为1</param>
-        ///// <param name="pageSize">每页显示条数，默认为10000</param>
-        ///// <returns></returns>
-        //public List<boxcellusn> QueryRoleExpFuzzy(boxcellusn role, int page = 1, int pageSize = 10000)
-        //{
-        //    Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
-        //    if (role.roleid != 0) exp.And(o => o.roleid == role.roleid);
-        //    if (!string.IsNullOrEmpty(role.rolename)) exp.And(o => o.rolename.Contains(role.rolename));
-        //    if (!string.IsNullOrEmpty(role.rolestatus)) exp.And(o => o.rolestatus.Contains(role.rolestatus));
-
-        //    var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize);
-        //    return data;
-        //}
+        /// <summary>
+        /// 精准多条件查询
+        /// </summary>
+        /// <param name="bcuname">角色名称</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<boxcellusn> QueryBoxCellUsnExp(boxcellusn bcu, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
+            if (bcu.id != 0) exp.And(o => o.id == bcu.id);
+            if (!string.IsNullOrEmpty(bcu.boxcell)) exp.And(o => o.boxcell == bcu.boxcell);
+            if (!string.IsNullOrEmpty(bcu.usn)) exp.And(o => o.usn == bcu.usn);
+            if (!string.IsNullOrEmpty(bcu.box)) exp.And(o => o.box == bcu.box);
+            if (exp.ToExpression().ToString() == "it => True") return new List<boxcellusn>();
+            var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+        /// <summary>
+        /// 模糊多条件查询
+        /// </summary>
+        /// <param name="bcu">bcu</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<boxcellusn> QueryBoxCellUsnExpFuzzy(boxcellusn bcu, ref int totalNumber, ref int totalPage, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
+            if (bcu.id != 0) exp.And(o => o.id == bcu.id);
+            if (!string.IsNullOrEmpty(bcu.boxcell)) exp.And(o => o.boxcell.Contains(bcu.boxcell));
+            if (!string.IsNullOrEmpty(bcu.usn)) exp.And(o => o.usn.Contains(bcu.usn));
+            if (!string.IsNullOrEmpty(bcu.box)) exp.And(o => o.box.Contains(bcu.box));
+            if (exp.ToExpression().ToString() == "it => True") return new BoxCellUsnSqlDal().Query(page, pageSize, ref totalNumber, ref totalPage);
+            var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize, ref totalNumber, ref totalPage);
+            return data;
+        }
         #endregion
+
+
+        ///// <summary>
+        ///// [定制化功能] 模糊多条件查询得到的count
+        ///// </summary>
+        ///// <param name="bcu">bcu</param>
+        ///// <param name="page">当前页码，默认为1</param>
+        ///// <param name="pageSize">每页显示条数，默认为1000000</param>
+        ///// <returns></returns>
+        //public long QueryBoxCellUsnExpFuzzyCount(boxcellusn bcu, int page = 1, int pageSize = 1000000)
+        //{
+        //    Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
+        //    if (bcu.id != 0) exp.And(o => o.id == bcu.id);
+        //    if (!string.IsNullOrEmpty(bcu.boxcell)) exp.And(o => o.boxcell.Contains(bcu.boxcell));
+        //    if (!string.IsNullOrEmpty(bcu.usn)) exp.And(o => o.usn.Contains(bcu.usn));
+        //    if (!string.IsNullOrEmpty(bcu.box)) exp.And(o => o.box.Contains(bcu.box));
+        //    if (exp.ToExpression().ToString() == "it => True") return new BoxCellUsnSqlDal().Query(page, pageSize).Count();
+        //    var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize).Count();
+        //    return data;
+        //}
+
+        /// <summary>
+        /// [定制化功能] 根据box编号批量查询BoxCellUsn表里的数据
+        /// </summary>
+        /// <param name="boxList">boxcellusn的boxs</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<boxcellusn> QueryBoxCellUsnExpBoxList(List<string> boxList, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
+
+            exp.And(o => boxList.Contains(o.box));
+            var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
+
+        /// <summary>
+        /// [定制化功能] 根据usn批量查询BoxCellUsn表里的数据
+        /// </summary>
+        /// <param name="usnList">boxcellusn的usns</param>
+        /// <param name="page">当前页码，默认为1</param>
+        /// <param name="pageSize">每页显示条数，默认为1000000</param>
+        /// <returns></returns>
+        public List<boxcellusn> QueryBoxCellUsnExpUsnList(List<string> usnList, int page = 1, int pageSize = 1000000)
+        {
+            Expressionable<boxcellusn> exp = new Expressionable<boxcellusn>();
+
+            exp.And(o => usnList.Contains(o.usn));
+            var data = new BoxCellUsnSqlDal().QueryDBobj(exp, page, pageSize);
+            return data;
+        }
     }
 }

@@ -106,13 +106,56 @@ namespace Model
         /// carton里面的机台数量
         /// </summary>
         [SugarColumn(ColumnName = "usnqtybycarton", IsNullable = true)]
-        public string usnqtybycarton { get; set; }
+        public int usnqtybycarton { get; set; }
+
+        /// <summary>
+        /// 一个carton里面有多少机台
+        /// </summary>
+        [SugarColumn(ColumnName = "qtyper", IsNullable = true)]
+        public int qtyper { get; set; }
+
+        /// <summary>
+        /// 是否是特殊料号
+        /// </summary>
+        [SugarColumn(ColumnName = "specialupnflag", IsNullable = true)]
+        public string specialupnflag { get; set; }
 
         /// <summary>
         /// 线别
         /// </summary>
         [SugarColumn(ColumnName = "line", IsNullable = true)]
         public string line { get; set; }
+
+        /// <summary>
+        /// MO工单
+        /// </summary>
+        [SugarColumn(ColumnName = "mo", IsNullable = true)]
+        public string mo { get; set; }
+
+        /// <summary>
+        /// 机种
+        /// </summary>
+        [SugarColumn(ColumnName = "modelfamily", IsNullable = true)]
+        public string modelfamily { get; set; }
+
+        /// <summary>
+        /// 厂别
+        /// </summary>
+        [SugarColumn(ColumnName = "plant", IsNullable = true)]
+        public string plant { get; set; }
+
+        /// <summary>
+        /// 是否是大箱子
+        /// Y/N
+        /// </summary>
+        [SugarColumn(ColumnName = "oversizeflag", IsNullable = true)]
+        public string oversizeflag { get; set; }
+
+        /// <summary>
+        /// SFCS给WMS
+        /// </summary>
+        [SugarColumn(ColumnName = "forwms", Length = 9999999, IsNullable = true)]
+        public string forwms { get; set; }
 
         /// <summary>
         /// 料框储位

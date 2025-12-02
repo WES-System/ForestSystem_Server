@@ -1,0 +1,97 @@
+﻿<style>
+    .layui-form-item .layui-input-company {
+        width: auto;
+        padding-right: 10px;
+        line-height: 38px;
+    }
+</style>
+
+<div class="layuimini-container">
+    <div class="layuimini-main">
+        <div class="layui-form layuimini-form">
+
+            <div class="layui-form-item">
+                <label class="layui-form-label required">该IP的名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ipname" id="ipname" value="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label required">ip</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ip" id="ip" value="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label ">port</label>
+                <div class="layui-input-block">
+                    <input type="text" name="port" id="port" value="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label ">接口名称</label>
+                <div class="layui-input-block">
+                    <input type="text" name="interfacename" id="interfacename" value="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label ">ip详情描述</label>
+                <div class="layui-input-block">
+                    <input type="text" name="ipdetails" id="ipdetails" value="" class="layui-input">
+                </div>
+            </div>
+            <div class="layui-form-item">
+                <div class="layui-input-block">
+                    <button class="layui-btn layui-btn-normal" lay-submit lay-filter="saveBtn" id="saveBtn">确认保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).keydown(function (event) {
+        if (event.keyCode == 13) {
+            document.getElementById("saveBtn").click();
+        }
+    })
+    layui.use(['upload', 'form'], function () {
+        var form = layui.form,
+            layer = layui.layer,
+            upload1 = layui.upload;
+
+        //监听提交
+        form.on('submit(saveBtn)', function (data) {
+            console.log(data);
+            $.ajax({
+                type: "post",
+                async: false,
+                url: "/TabelSql/ConfigIPSqlInsert",
+                data: data = {
+                    ipname: $("#ipname").val(),
+                    ip: $("#ip").val(),
+                    port: $("#port").val(),
+                    interfacename: $("#interfacename").val(),
+                    ipdetails: $("#ipdetails").val()
+                },
+                dataType: "text",
+                success: function (result) {
+                    result = JSON.parse(result);
+                    if (result.code == 200) {
+                        layer.msg(result.msg, { icon: 1, time: 500 });
+                        setTimeout(function () {
+                            parent.location.reload();
+                        }, 1000);
+                    }
+                    else {
+                        layer.msg(result.msg, { icon: 2, time: 1500 });
+                    }
+                },
+                error: function () {
+                    layer.msg("输入不合法,请重新输入", { icon: 5, time: 3000 });
+                }
+            });
+            return false;
+        });
+
+    });
+</script>

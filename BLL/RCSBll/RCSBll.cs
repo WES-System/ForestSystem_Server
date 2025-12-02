@@ -16,7 +16,6 @@ namespace BLL
     {
         public static ConcurrentDictionary<string, AGVResEntity> ReqCodeList = new ConcurrentDictionary<string, AGVResEntity>();
 
-
         ////抛出处理
         //public delegate void GenAgvSchedulingDelegate(string str);
         ////控制层添加事件
@@ -34,8 +33,9 @@ namespace BLL
                 AGVResEntity resData = await new RCSDal().GenAgvSchedulingTask(request);
                 return resData;
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw;
             }
         }
@@ -53,6 +53,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "继续任务出现异常：" + e.Message;
             }
         }
@@ -70,6 +71,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "取消任务出现异常：" + e.Message;
             }
         }
@@ -87,6 +89,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "任务优先级设置出现异常：" + e.Message;
             }
         }
@@ -103,6 +106,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "货架与位置设置出现异常：" + e.Message;
             }
         }
@@ -120,6 +124,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "货架与物料设置出现异常：" + e.Message;
             }
         }
@@ -136,6 +141,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "位置禁用/启用设置出现异常：" + e.Message;
             }
         }
@@ -153,6 +159,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -170,6 +177,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -186,6 +194,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "仓位禁用/启用设置出现异常：" + e.Message;
             }
         }
@@ -203,6 +212,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "容器与仓位绑定/解绑设置出现异常：" + e.Message;
             }
         }
@@ -219,6 +229,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -236,6 +247,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -248,6 +260,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -260,6 +273,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 throw e;
             }
         }
@@ -277,6 +291,7 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "停止 AGV出现异常：" + e.Message;
             }
         }
@@ -294,7 +309,103 @@ namespace BLL
             }
             catch (Exception e)
             {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
                 return "请求编号：" + request.reqCode + "恢复AGV出现异常：" + e.Message;
+            }
+        }
+
+        /// <summary>
+        /// 创建任务
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> CreateTaskNew(AGVRequestEntity request)
+        {
+            try
+            {
+                AGVResEntity resData = await new RCSDal().Submit(request);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 继续任务
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> ContinueTaskNew(AGVRequestEntity request)
+        {
+            try
+            {
+                AGVResEntity resData = await new RCSDal().Continue(request);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 取消任务
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> CancelTaskNew(AGVRequestEntity request)
+        {
+            try
+            {
+                AGVResEntity resData = await new RCSDal().CancelTaskNew(request);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 存储对象与搬运对象绑定
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> BindStorageHandNew(AGVRequestEntity request)
+        {
+            try
+            {
+                AGVResEntity resData = await new RCSDal().BindStorageHandNew(request);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// 查询机器人状态
+        /// </summary>
+        /// <param name="request">请求参数</param>
+        /// <returns></returns>
+        public async Task<AGVResEntity> QueryRobotNew(AGVRequestEntity request)
+        {
+            try
+            {
+                AGVResEntity resData = await new RCSDal().QueryRobotNew(request);
+                return resData;
+            }
+            catch (Exception e)
+            {
+                await new SysExceptionBll().AddException(new sysexceptionrecord { excmessage = e.Message, stacktrace = e.StackTrace, thentime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss fff") });
+                throw;
             }
         }
     }

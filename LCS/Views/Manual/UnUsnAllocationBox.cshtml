@@ -1,0 +1,98 @@
+﻿<div class="layuimini-container">
+    <div class="layuimini-main">
+
+        <fieldset class="table-search-fieldset">
+            <legend>清除usn分配料框-本功能慎用</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">机台序列号</label>
+                            <div class="layui-input-inline" style="background-color: red;">
+                                <input type="text" name="usn" id="1" autofocus onblur="Focusd()" autocomplete="off" class="layui-input" onkeydown="cursor(this);">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                            @*<button id="btn_submit" type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索</button>
+                                <button id="btn_show" type="submit" class="layui-btn layui-btn-primary" lay-submit lay-filter="data-search1-btn"><i class="layui-icon"></i> 显示</button>*@
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+        <div class="layui-form layuimini-form" id="context" style="position: absolute; top: 140px; left: 17px;">
+        </div>
+    </div>
+</div>
+
+<script>
+    function Focusd() {
+        //document.getElementById('1').focus();
+    }
+    Focusd();
+    function focusNextInput(thisInput) {
+        var inputs = document.getElementsByTagName("input");
+
+        console.log("thisInput:" + thisInput);
+        console.log("thisInput.value:" + thisInput.value);
+        if (thisInput.value == "TOK") {
+            inputs[0].focus();
+            console.log("inputs[0].name:" + inputs[0].name);
+            upload(inputs);
+        }
+        else {
+            // 如果是最后一个，则焦点回到第一个
+            for (var i = 0; i < inputs.length; i++) {
+                if (i == (inputs.length - 1)) {
+                    upload(inputs);
+                    break;
+                } else if (thisInput == inputs[i]) {
+                    //upload();
+                    // 聚焦到该输入框，确保光标可见
+                    inputs[i + 1].focus(); break;
+                }
+            }
+        }
+    }
+    function cursor(obj) {
+        if (event.keyCode == 13) {
+            focusNextInput(obj);
+        }
+    }
+    async function upload(inputs) {
+        const is = document.querySelectorAll('input'); // 获取所有input元素
+
+        let rackcell = ""; let usercallcode = ""; let boxcell = "";
+        is.forEach(input => {
+            if (input.name === "usn") {
+                usn = input.value;
+            }
+        });
+
+        try {
+            const res = await $.ajax({
+                url: '/Manual/UnAllocationBox',
+                type: 'post',
+                data: { 'usn': usn },
+            });
+
+            if (res.code == 200) {
+                layer.msg(res.msg, { icon: 1, time: 500 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs[0].focus();
+            } else {
+                layer.msg(res.msg, { icon: 5 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs[0].focus();
+                thisInput.value = "";
+            }
+        } catch (error) {
+            console.log('Error during AJAX request:', error);
+            return false;
+        }
+    }
+</script>

@@ -21,6 +21,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -110,15 +111,27 @@
   <ItemGroup>
     <Compile Include="CheckSqlDal.cs" />
     <Compile Include="DataBase.cs" />
+    <Compile Include="FA成品智能仓储\BoxAvailabilitySqlDal.cs" />
+    <Compile Include="FA成品智能仓储\CloseBoxQueuesSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\CtuInfoSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\CtuTaskSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\SetConfigSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\TallyResultSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\ConfigTimeoutSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\ConfigIPSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\OutboundSingleTaskSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\OutboundReturnSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\OutWarehouseSqlDal.cs" />
     <Compile Include="FA成品智能仓储\PointSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\TaskQueuesSqlDal.cs" />
     <Compile Include="FA成品智能仓储\TaskRelationshipSqlDal.cs" />
+    <Compile Include="FA成品智能仓储\UsnAllocationRecordSqlDal.cs" />
     <Compile Include="FA成品智能仓储\USNSqlDal.cs" />
     <Compile Include="FA成品智能仓储\RackCellSqlDal.cs" />
     <Compile Include="FA成品智能仓储\OtherTaskSqlDal.cs" />
     <Compile Include="FA成品智能仓储\BoxRackCellSqlDal.cs" />
     <Compile Include="FA成品智能仓储\BoxCellUsnSqlDal.cs" />
     <Compile Include="HttpClientAsync\HttpClientAsync.cs" />
-    <Compile Include="OthersDal\ExceptionDal.cs" />
     <Compile Include="OthersDal\PlanTimeDal.cs" />
     <Compile Include="OthersDal\ScheduleTimeDal.cs" />
     <Compile Include="OthersDal\TestSqlDal.cs" />
@@ -127,10 +140,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RCSDal\RCSDal.cs" />
     <Compile Include="FA成品智能仓储\OutTaskSqlDal.cs" />
+    <Compile Include="UserDal\SysExceptionDal.cs" />
     <Compile Include="UserDal\MenuMainDal.cs" />
+    <Compile Include="UserDal\SysOperationLogDal.cs" />
     <Compile Include="UserDal\SysMenuDal.cs" />
     <Compile Include="UserDal\SysRoleDal.cs" />
     <Compile Include="UserDal\SysRoleToSysMenuDal.cs" />
+    <Compile Include="UserDal\SysInterfaceDal.cs" />
     <Compile Include="UserDal\SysUserDal.cs" />
     <Compile Include="UserDal\SysUserToSysRoleDal.cs" />
   </ItemGroup>

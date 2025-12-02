@@ -12,10 +12,31 @@ using System.IO;
 
 namespace DAL
 {
-    public class DataBase
+    public sealed class DataBase
     {
+        private static readonly DataBase _instance = new DataBase();
+        private DataBase() { }
+        public static DataBase Instance => _instance;
+
+
         public static SqlSugarClient db;
-        public static string connectionString = "Host=127.0.0.1;Port=5432;Username=postgres;Password=postgres;Database=rbactest";
+        //public static string connectionString { get; set; } = "Host=10.60.209.51;Port=5432;Username=postgres;Password=postgres;Database=falcstest";
+
+
+        //public static string connectionString { get; set; } = "Host=127.0.0.1;Port=5432;Username=postgres;Password=postgres;Database=falcstest";
+        //public static string connectionString { get; set; } = "Host=127.0.0.1;Port=5432;Username=postgres;Password=PGSQL@+666;Database=" + System.Configuration.ConfigurationManager.AppSettings["database"];
+        //public static string connectionString { get; set; } = "Host=10.60.209.60;Port=5432;Username=postgres;Password=PGSQL@+666;Database=" + System.Configuration.ConfigurationManager.AppSettings["database"];
+        public static string connectionString { get; set; } =
+            "Host="
+            + System.Configuration.ConfigurationManager.AppSettings["DBIP"]
+            + ";Port="
+            + System.Configuration.ConfigurationManager.AppSettings["DBPORT"]
+            + ";Username="
+            + System.Configuration.ConfigurationManager.AppSettings["DBUSER"]
+            + ";Password="
+            + System.Configuration.ConfigurationManager.AppSettings["DBPWD"]
+            + ";Database="
+            + System.Configuration.ConfigurationManager.AppSettings["DBNAME"];
 
         /// <summary>
         /// 调用此方法，每次会生成一个新的数据库连接
@@ -28,7 +49,7 @@ namespace DAL
                 //string str = EncryptionHelper.Encrypt($"Host=127.0.0.1;Port=5432;Username=postgres;Password=postgres;Database=sqlsugarTest20240823");
                 ConnectionConfig connectionConfig = new ConnectionConfig()
                 {
-                    ConnectionString = connectionString,
+                    ConnectionString = DataBase.connectionString,
                     DbType = SqlSugar.DbType.PostgreSQL,
                     IsAutoCloseConnection = true,
                     LanguageType = LanguageType.Chinese,
@@ -67,6 +88,7 @@ namespace DAL
                 typelist.Remove(typeof(Model.Test));
                 typelist.Remove(typeof(Model.AgvWz1Info));
                 typelist.Remove(typeof(Model.PositionCodePath));
+                typelist.Remove(typeof(Model.PositionCodePathNew));
                 typelist.Remove(typeof(Model.Priorities));
                 typelist.Remove(typeof(Model.Data1));
                 typelist.Remove(typeof(Model.MapPointInfo));
@@ -81,9 +103,26 @@ namespace DAL
             }
         }
 
-        public static int InsertDB(object data)
+        public async static Task<int> InsertDB(object data)
         {
-            return db.InsertableByObject(data).ExecuteCommand();
+            //var dbNew = db.CopyNew();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = await dbNew.InsertableByObject(data).ExecuteCommandAsync();
+                    //var i = await dbNew.InsertableByObject(data).ExecuteReturnIdentityAsync();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    dbNew.RollbackTran();
+                    throw;
+                }
+            }
+
         }
 
         /// <summary>
@@ -91,20 +130,47 @@ namespace DAL
         /// </summary>
         /// <param name="data">将要插入的数据</param>
         /// <param name="tableName">指定插入的表</param>
-        public static void InsertDB(Dictionary<string, object> data, string tableName)
+        public async static Task<int> InsertDB(Dictionary<string, object> data, string tableName)
         {
             //string tableName1 = data.GetType().Name;
-
-            db.Insertable(data).AS($"{tableName}").ExecuteCommand();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = await dbNew.Insertable(data).AS($"{tableName}").ExecuteCommandAsync();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    db.RollbackTran();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
         /// 根据主键删除 data里面需要包含主键
         /// </summary>
         /// <param name="data">将要删除的数据</param>
-        public static void DeleteDB(object data)
+        public static int DeleteDB(object data)
         {
-            db.DeleteableByObject(data).ExecuteCommand();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = dbNew.DeleteableByObject(data).ExecuteCommand();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    db.RollbackTran();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -113,18 +179,46 @@ namespace DAL
         /// <param name="tableName">指定表名称</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定值</param>
-        public static void DeleteDB(string tableName, string key, object val)
+        public static int DeleteDB(string tableName, string key, object val)
         {
-            db.Deleteable<object>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ExecuteCommand();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = dbNew.Deleteable<object>().AS($"{tableName}").Where($"\"{key}\"='{val}'").ExecuteCommand();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    db.RollbackTran();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
         /// 根据主键修改 data里面需要包含主键
         /// </summary>
         /// <param name="data">将要修改的数据</param>
-        public static void UpdataDB(object data)
+        public static int UpdataDB(object data)
         {
-            db.UpdateableByObject(data).ExecuteCommand();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = dbNew.UpdateableByObject(data).ExecuteCommand();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    db.RollbackTran();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -134,9 +228,23 @@ namespace DAL
         /// <param name="tableName">指定表名称</param>
         /// <param name="key">指定字段</param>
         /// <param name="val">指定值</param>
-        public static void UpdataDB(Dictionary<string, object> data, string tableName, string key, object val)
+        public static int UpdataDB(Dictionary<string, object> data, string tableName, string key, object val)
         {
-            db.Updateable(data).AS($"{tableName}").Where($"\"{key}\"='{val}'").ExecuteCommand();
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    dbNew.BeginTran();
+                    int i = dbNew.Updateable(data).AS($"{tableName}").Where($"\"{key}\"='{val}'").ExecuteCommand();
+                    dbNew.CommitTran();
+                    return i;
+                }
+                catch (Exception e)
+                {
+                    db.RollbackTran();
+                    throw;
+                }
+            }
         }
 
 
@@ -147,10 +255,20 @@ namespace DAL
         /// <returns></returns>
         public static DataTable Query(string tableName)
         {
-            var data = db.Queryable<object>() // Object 表名实体类未知，无实体类
-                        .AS(tableName) // 指定要查询的表名
-                        .ToDataTable(); // DataTable类型接收
-            return data;
+            using (var dbNew = DataBase.Instance.NewSqlSugarClient())
+            {
+                try
+                {
+                    var data = db.Queryable<object>() // Object 表名实体类未知，无实体类
+                                .AS(tableName) // 指定要查询的表名
+                                .ToDataTable(); // DataTable类型接收
+                    return data;
+                }
+                catch (Exception e)
+                {
+                    throw;
+                }
+            }
         }
 
         //有实体查询，直接在外部DAL里调用

@@ -1,0 +1,162 @@
+﻿<div class="layuimini-container">
+    <div class="layuimini-main">
+
+        <fieldset class="table-search-fieldset">
+            <legend>CTN出库挑完USN后请刷货架仓位除账</legend>
+            <div style="margin: 10px 10px 10px 10px">
+                <form class="layui-form layui-form-pane" action="">
+                    <div class="layui-form-item">
+                        <div class="layui-inline">
+                            <label class="layui-form-label">货架仓位</label>
+                            <div class="layui-input-inline" style="background-color: red;">
+                                <input type="text" name="rackcell" id="1" autofocus onblur="Focusd()" autocomplete="off" class="layui-input" onkeydown="cursor(this);">
+                            </div>
+                        </div>
+                        <div class="layui-inline">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </fieldset>
+        <script type="text/html" id="toolbarDemo">
+            <div class="layui-btn-container">
+                <button class="layui-btn layui-btn-normal layui-btn-sm data-add-btn" lay-event="add"> 添加 </button>
+                <button class="layui-btn layui-btn-sm layui-btn-danger data-delete-btn" lay-event="delete"> 删除 </button>
+            </div>
+        </script>
+        <table class="layui-hide" id="currentTableId" lay-filter="currentTableFilter"></table>
+        <script type="text/html" id="currentTableBar">
+            <a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">编辑</a>
+            <a class="layui-btn layui-btn-xs layui-btn-danger data-count-delete" lay-event="delete">删除</a>
+        </script>
+        </div>
+    </div>
+</div>
+
+<script>
+    layui.use(['form', 'table'], function () {
+        var $ = layui.jquery,
+            form = layui.form,
+            table = layui.table;
+        table.render({
+            elem: '#currentTableId',
+            url: '/Manual/OutUsnShow?area=AutoPacking2',
+            toolbar: '#toolbarDemo',
+            defaultToolbar: ['filter', 'exports', 'print', {
+                title: '提示',
+                layEvent: 'LAYTABLE_TIPS',
+                icon: 'layui-icon-tips'
+            }],
+            cols: [[
+                { type: "checkbox", width: 50 },
+                { field: 'usn', width: 400, title: '机台序列号', align: "center", sort: true },
+                { field: 'rackcell', minWidth: 80, title: '货架仓位', align: "center" },
+                { field: 'boxcell', width: 400, title: '料框储位', align: "center", sort: true },
+                { field: 'box', width: 400, title: '料框编号', align: "center", sort: true },
+                //{ title: '操作', minWidth: 150, toolbar: '#currentTableBar', align: "center" }
+            ]],
+            parseData: function (res) {
+                console.log(res);
+                if (res.code == 401) {
+                    alert("登录已过期，请重新登录"); window.location.href = "/User/Login";
+                }
+                else {
+                    return res;
+                }
+            },
+            limits: [10, 15, 20, 25, 50, 100, 500, 1000],
+            limit: 15,
+            page: true,
+            skin: 'line'
+        });
+        // 监听搜索操作
+        form.on('submit(data-search-btn)', function (data) {
+            var result = JSON.stringify(data.field);
+            //执行搜索重载
+            table.reload('currentTableId', {
+                page: {
+                    curr: 1
+                }
+                , where: {
+                }
+            }, 'data');
+            return false;
+
+        });
+    });
+</script>
+
+<script>
+    function Focusd() {
+        document.getElementById('1').focus();
+    }
+    Focusd();
+    function focusNextInput(thisInput) {
+        var inputs = document.getElementsByTagName("input");
+
+        console.log("thisInput:" + thisInput);
+        console.log("thisInput.value:" + thisInput.value);
+        if (thisInput.value == "TOK") {
+            inputs[0].focus();
+            console.log("inputs[0].name:" + inputs[0].name);
+            upload(inputs);
+        }
+        else {
+            // 如果是最后一个，则焦点回到第一个
+            for (var i = 0; i < inputs.length; i++) {
+                if (i == (inputs.length - 1)) {
+                    upload(inputs);
+                    break;
+                } else if (thisInput == inputs[i]) {
+                    //upload();
+                    // 聚焦到该输入框，确保光标可见
+                    inputs[i + 1].focus(); break;
+                }
+            }
+        }
+    }
+    function cursor(obj) {
+        if (event.keyCode == 13) {
+            //focusNextInput(obj);
+
+            upload(obj);
+        }
+    }
+    async function upload(inputs) {
+        const is = document.querySelectorAll('input'); // 获取所有input元素
+
+        let rackcell = ""; let usercallcode = ""; let boxcell = "";
+        is.forEach(input => {
+            if (input.name === "rackcell") {
+                rackcell = input.value;
+            }
+        });
+
+        try {
+            console.log("rackcell", rackcell);
+            const res = await $.ajax({
+                url: '/Manual/TransferOutForPackFunc',
+                type: 'post',
+                data: { 'rackcell': rackcell },
+            });
+
+            if (res.code == 200) {
+                layer.msg(res.msg, { icon: 1, time: 1000 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs.focus();
+            } else {
+                layer.msg(res.msg, { icon: 5, time: 1000 });
+                is.forEach(input => {
+                    input.value = '';
+                });
+                inputs.focus();
+                thisInput.value = "";
+            }
+        } catch (error) {
+            console.log('Error during AJAX request:', error);
+            return false;
+        }
+    }
+</script>
